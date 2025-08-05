@@ -23,10 +23,7 @@ function App() {
           <Route index element={<DashboardPage />} />
           <Route path="/dashboard/parties" element={<DashboardPartiesPage />} />
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
-          <Route
-            path="/dashboard/purchases"
-            element={<DashboardPurchasesPage />}
-          />
+          <Route path="/dashboard/purchases" element={<DashboardPurchasesPage />} />
           <Route path="/dashboard/reports" element={<DashboardReportPage />} />
           <Route path="/dashboard/sales" element={<DashboardSalesPage />} />
           <Route
