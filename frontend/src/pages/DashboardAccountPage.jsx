@@ -1,4 +1,4 @@
-import { Keyboard, MessageCircle, Upload } from "lucide-react";
+import { Keyboard, MessageCircle } from "lucide-react";
 import { IoMdAttach } from "react-icons/io";
 import suggestion from "../assets/suggestion.png";
 import personhandshake from "../assets/Personhandshake.png";
@@ -7,19 +7,20 @@ import phonesms from "../assets/phoneSMS.png";
 import desktop from "../assets/Desktop.png";
 import scanner from "../assets/scanner.png";
 import warehouse from "../assets/Warehouse.png";
-import React, { useState } from "react";
+import { useState } from "react";
 import { IoLogoWechat } from "react-icons/io5";
+import { motion } from "framer-motion";
 
 const DashboardAccountPage = () => {
   const [chatOpen, setChatOpen] = useState(false);
-  console.log(chatOpen);
   return (
     <main className="h-screen w-full relative flex">
+      {/* Chatbot */}
       {chatOpen && (
         <div className="flex items-end justify-between flex-col absolute bottom-5 right-5  w-1/4">
           <div className="border-b border-b-zinc-300 rounded-md bg-white border w-full overflow-hidden">
             {/* header */}
-            <div className="border-b border-b-black bg-info p-2 mb-2">
+            <div className="border-b border-b-black bg-[var(--primary-btn)] p-2 mb-2">
               <span className="text-lg font-semibold text-white pl-5">
                 Byapar Chatbot
               </span>
@@ -54,7 +55,7 @@ const DashboardAccountPage = () => {
             </div>
           </div>
 
-          <div className=" w-12 h-12 flex items-center justify-center bg-info rounded-full text-white p-3">
+          <div className=" w-12 h-12 flex items-center justify-center bg-[var(--primary-btn)] rounded-full text-white p-3">
             <button className="p-1" onClick={() => setChatOpen(false)}>
               <IoLogoWechat size={22} />
             </button>
@@ -62,9 +63,23 @@ const DashboardAccountPage = () => {
         </div>
       )}
 
-      <section className="w-full p-2 bg-gray-200">
-        <div className=" shadow shadow-gray-200 h-full rounded-md bg-white">
-          <div className="flex justify-between border-b border-b-zinc-300 p-3 ">
+      <section className="w-full p-2 bg-zinc-100">
+        <div className=" shadow shadow-gray-200 h-full border border-zinc-200 rounded-md bg-white">
+          <motion.div
+            initial={{
+              translateY: -100,
+              opacity: 0,
+            }}
+            animate={{
+              translateY: 0,
+              opacity: 1,
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.3,
+            }}
+            className="flex justify-between border-b border-b-zinc-300 p-3 "
+          >
             {/* navigation left side*/}
             <div className=" flex flex-col">
               <span className="text-md">Account Settings</span>
@@ -76,102 +91,178 @@ const DashboardAccountPage = () => {
             <div className="flex items-center space-x-3 mr-5">
               <Keyboard />
               <button
-                className="btn btn-soft btn-info "
+                className="btn btn-soft bg-[var(--primary-btn)] btn-sm"
                 onClick={() => setChatOpen(!chatOpen)}
               >
                 <MessageCircle size={16} />
                 Chat Support
               </button>
-              <button className="btn btn-info">Cancel</button>
-              <button className="btn btn-info">Save Changes</button>
+              <button className="btn bg-[var(--primary-btn)] btn-sm">Cancel</button>
+              <button className="btn bg-[var(--primary-btn)] btn-sm">Save Changes</button>
             </div>
-          </div>
+          </motion.div>
 
-          <div className="border-b border-b-zinc-300 p-2 flex items-center justify-center bg-indigo-50">
-            <span className="font-semibold pr-4">
+          <motion.div
+            initial={{
+              translateY: -100,
+              opacity: 0,
+            }}
+            animate={{
+              translateY: 0,
+              opacity: 1,
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.3,
+              delay: 0.3,
+            }}
+            className="border-b  border-b-zinc-300 p-2 flex items-center justify-center bg-indigo-50"
+          >
+            <span className="font-semibold pr-4 ">
               Help us make Byapar better
             </span>
-            <button className="btn btn-info">
+            <button className="btn bg-[var(--primary-btn)] btn-sm">
               <img src={suggestion} alt="" className="h-5 font-black" />
               <span className=""> Share Suggestion</span>
             </button>
-          </div>
+          </motion.div>
 
           <div className="border-b border-b-zinc-300 pl-3 py-1 bg-gray-50">
             <span className="text-xs">General Information</span>
           </div>
 
-          <div className="border-b border-b-zinc-300 p-3 flex ">
+          <motion.div
+            initial={{
+              translateY: -100,
+              opacity: 0,
+            }}
+            animate={{
+              translateY: 0,
+              opacity: 1,
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.3,
+              delay: 0.5,
+            }}
+            className="border-b border-b-zinc-300 p-3 flex "
+          >
             <form action="" className="flex">
               <div>
                 <label htmlFor="name" className="text-xs pr-40">
                   Name
                 </label>
-                <input type="text" placeholder="" className="input" />
+                <input type="text" placeholder="" className="input input-sm" />
               </div>
               <div>
                 <label htmlFor="number" className="text-xs pr-40">
                   Number
                 </label>
-                <input type="number" placeholder="" className="input" />
+                <input
+                  type="number"
+                  placeholder=""
+                  className="input input-sm"
+                />
               </div>
               <div>
                 <label htmlFor="email" className="text-xs pr-40">
                   Email
                 </label>
-                <input type="email" placeholder="" className="input" />
+                <input type="email" placeholder="" className="input input-sm" />
               </div>
             </form>
-          </div>
+          </motion.div>
 
-          <div className="border-b border-b-zinc-300 pl-3 py-1 bg-gray-50">
+          <motion.div
+            initial={{
+              opacity: 0,
+              filter: "blur(10px)",
+            }}
+            animate={{
+              opacity: 1,
+              filter: "0px",
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.3,
+            }}
+            className="border-b border-b-zinc-300 pl-3 py-1 bg-gray-50"
+          >
             <span className="text-xs">
               Referral code for subscription discount
             </span>
-          </div>
+          </motion.div>
 
           <div className="border-b border-b-zinc-300 p-3">
             <input
               type="text"
               placeholder="Type here referral code"
-              className="input w-fit"
+              className="input w-fit input-sm"
             />
-            <button className="btn btn-info ml-5 px-15">Apply</button>
+            <button className="btn bg-[var(--primary-btn)] ml-5 px-15 btn-sm">Apply</button>
           </div>
 
-          <div className="border-b border-b-zinc-300 pl-3 py-1 bg-gray-50">
+          <motion.div
+            initial={{
+              opacity: 0,
+              filter: "blur(10px)",
+            }}
+            animate={{
+              opacity: 1,
+              filter: "0px",
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.3,
+            }}
+            className="border-b border-b-zinc-300 pl-3 py-1 bg-gray-50"
+          >
             <span className="text-xs">Subscription Plan</span>
-          </div>
+          </motion.div>
 
-          <div className="grid grid-cols-2">
+          <motion.div
+            initial={{
+              opacity: 0,
+              filter: "blur(10px)",
+            }}
+            animate={{
+              opacity: 1,
+              filter: "0px",
+            }}
+            transition={{
+              ease: "easeInOut",
+              duration: 0.3,
+            }}
+            className="grid grid-cols-2"
+          >
             {/* left */}
             <div className="pt-5 pl-3">
               <p className="text-xs">CURRENT PLAN</p>
               <p className="text-xl pt-2 font-medium">Free Trial Expired</p>
-              <button className="btn btn-info mt-15">
+              <button className="btn bg-[var(--primary-btn)] mt-15 btn-sm">
                 Buy Subscription Plan
               </button>
               {/* avatar */}
               <div className="flex items-center">
                 <div>
                   <div className="avatar-group -space-x-6 pt-5">
-                    <div className="avatar">
-                      <div className="w-8">
+                    <div className="avatar ">
+                      <div className="w-7">
                         <img src="https://img.daisyui.com/images/profile/demo/batperson@192.webp" />
                       </div>
                     </div>
                     <div className="avatar">
-                      <div className="w-8">
+                      <div className="w-7">
                         <img src="https://img.daisyui.com/images/profile/demo/spiderperson@192.webp" />
                       </div>
                     </div>
                     <div className="avatar">
-                      <div className="w-8">
+                      <div className="w-7">
                         <img src="https://img.daisyui.com/images/profile/demo/averagebulk@192.webp" />
                       </div>
                     </div>
                     <div className="avatar">
-                      <div className="w-8">
+                      <div className="w-7">
                         <img src="https://img.daisyui.com/images/profile/demo/wonderperson@192.webp" />
                       </div>
                     </div>
@@ -179,7 +270,7 @@ const DashboardAccountPage = () => {
                 </div>
                 <div className="pt-5 pl-2 text-xs">
                   <p>10,00,000+ Vyaparis running their </p>
-                  <p>business on myBillBook premium</p>
+                  <p>business on ByaPar premium</p>
                 </div>
               </div>
             </div>
@@ -229,7 +320,7 @@ const DashboardAccountPage = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </section>
     </main>

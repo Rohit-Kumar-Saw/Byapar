@@ -10,7 +10,7 @@ const DashboardSalesPage = () => {
   return (
     <main className="h-full p-2">
       <div className="h-full w-full bg-white rounded-lg p-3">
-        <DashboardNavbar title={"Sales Invoice"} />
+        <DashboardNavbar title={"Sales Invoice"} isReport={"true"} />
 
         <motion.div
           variants={container}
@@ -58,7 +58,7 @@ const DashboardSalesPage = () => {
           </div>
 
           <div>
-            <button className="btn btn-sm btn-info">
+            <button className="btn btn-sm bg-[var(--primary-btn)]">
               <Plus size={14} /> Create Sales Invoice
             </button>
           </div>

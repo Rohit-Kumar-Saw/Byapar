@@ -12,7 +12,7 @@ const DashboardItemsPage = () => {
   return (
     <main className="h-full p-2">
       <div className="h-full w-full bg-white rounded-lg p-3">
-        <DashboardNavbar title={"Items"} />
+        <DashboardNavbar title={"Items"} isReport={"true"} />
 
         <motion.section
           variants={container}
@@ -59,13 +59,13 @@ const DashboardItemsPage = () => {
               <Search size={16} className="text-zinc-400" />
               <input type="search" required placeholder="Search" />
             </label>
-            <button className="btn btn-ghost">
+            <button className="btn btn-ghost ">
               <LuPackageSearch className="flex items-center" /> Show Low Stock
             </button>
           </div>
 
           <div>
-            <button className="btn btn-sm btn-info">
+            <button className="btn btn-sm btn-[var(--primary-btn)]">
               <Plus size={14} /> Create Item
             </button>
           </div>
@@ -81,9 +81,9 @@ const DashboardItemsPage = () => {
             scale: 1,
           }}
           transition={{
-            ease:'easeInOut',
-            duration:0.2,
-            delay:0.2
+            ease: "easeInOut",
+            duration: 0.2,
+            delay: 0.2,
           }}
           className="flex items-center justify-center  flex-col"
         >
@@ -92,7 +92,7 @@ const DashboardItemsPage = () => {
           <p className="text-zinc-500 text-xs">
             For quicker and easier experience of creating sales invoices
           </p>
-          <button className="btn btn-soft btn-sm mt-4 btn-info">
+          <button className="btn btn-soft btn-sm mt-4 bg-[var(--primary-btn)]">
             {" "}
             <PiMicrosoftExcelLogoFill size={15} /> Add Items with Excel
           </button>
