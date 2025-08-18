@@ -6,7 +6,7 @@ import jwt from "jsonwebtoken";
 import { UserCredential } from "../models/user.schema.js";
 import axios from "axios";
 
-// login user via email and OTP
+//login user via email and OTP
 export async function login(req, res) {
   try {
     //get data from user
@@ -201,3 +201,19 @@ export async function loginViaGoogleCallback(req, res) {
 }
 
 // google authentication ends *********************************************************************
+
+// get user profile details
+export async function getUserCredential(req, res) {
+  try {
+    const id = req.user?.id;
+    const user = await UserCredential.findById(id);
+    console.log(id);
+    if (!user) {
+      return res.status(400).json({ success: false, msg: "User not found" });
+    }
+    return res.status(200).json({ success: true, user });
+  } catch (error) {
+    console.log("ERROR IN FETCHING USER DETAILS : ", error);
+    return res.status(500).json({ msg: "Failed to fetch user details" });
+  }
+}
