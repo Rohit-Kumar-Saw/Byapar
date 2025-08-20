@@ -4,8 +4,10 @@ import { connectDB } from "./lib/db.js";
 import cors from "cors";
 import userRoutes from "./routes//user.routes.js";
 import partyRoutes from "./routes/party.routes.js";
+import businessRoutes from "./routes/business.routes.js";
 import { loginViaGoogleCallback } from "./controllers/user.controller.js";
 import cookieParser from "cookie-parser";
+import bankAccountRoutes from "./routes/bankAccount.routes.js"
 
 dotenv.config();
 const PORT = process.env.PORT || 8000;
@@ -19,10 +21,12 @@ app.use(
 );
 app.use(express.json());
 app.use(cookieParser());
+
 app.use("/api/v1/user", userRoutes);
 app.use("/auth/google/callback", loginViaGoogleCallback);
-
 app.use("/api/v1/parties", partyRoutes);
+app.use("/api/v1/business", businessRoutes);
+app.use("/api/v1/bankAccount",bankAccountRoutes );
 
 app.listen(PORT, () => {
   connectDB();

@@ -72,10 +72,8 @@ function App() {
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="/dashboard/parties" element={<DashboardPartiesPage />} />
-          <Route
-            path="/dashboard/parties/:id"
-            element={<DashboardPartyPage />}
-          />
+          
+          <Route path="/dashboard/parties/:id" element={<DashboardPartyPage />}/>
 
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
           <Route path="/dashboard/godown" element={<DashboardGodownPage />} />

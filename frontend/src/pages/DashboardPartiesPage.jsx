@@ -2,7 +2,6 @@ import { FaIndianRupeeSign } from "react-icons/fa6";
 import {
   ChevronLeft,
   ChevronRight,
-  EllipsisVertical,
   Plus,
   Search,
   SquarePen,
@@ -15,7 +14,7 @@ import { dashboardPartiesCardDetails } from "../lib/dashboardPartiesCards";
 import { motion } from "framer-motion";
 import { container, dashboardLinksItems } from "../components/Sidebar";
 import { Link } from "react-router-dom";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { axiosInstance } from "../config/axios";
 import { useState } from "react";
 import CustomLoader from "../components/Loader";
@@ -26,28 +25,6 @@ import { queryClient } from "../main";
 const DashboardPartiesPage = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const { setParties } = usePartyStore();
-  // FETHCING AL PARTIES DETAILS
-  const { isLoading, data } = useQuery({
-    queryKey: ["parties"],
-    queryFn: async () => {
-      const res = await axiosInstance.get("/parties/all");
-      setParties(res.data);
-      return res.data;
-    },
-  });
-
-  // search functionality
-  const parties = data?.filter((item) =>
-    item?.partyName.toLowerCase().includes(searchQuery.toLowerCase())
-  );
-
-  if (isLoading) {
-    return (
-      <div className="h-screen w-full grid place-items-center">
-        <CustomLoader text={"Loading...."} />
-      </div>
-    );
-  }
 
   // DELETE PARTY
   const mutation = useMutation({
@@ -61,6 +38,28 @@ const DashboardPartiesPage = () => {
     },
   });
 
+  // FETCHING ALL PARTIES
+  const { isLoading, data } = useQuery({
+    queryKey: ["parties"],
+    queryFn: async () => {
+      const res = await axiosInstance.get("/parties/all");
+      setParties(res.data);
+      return res.data;
+    },
+  });
+
+  // SEARCH FUNCTIONALITY
+  const parties = data?.filter((item) =>
+    item?.partyName.toLowerCase().includes(searchQuery.toLowerCase())
+  );
+
+  if (isLoading) {
+    return (
+      <div className="h-screen w-full grid place-items-center">
+        <CustomLoader text={"Loading...."} />
+      </div>
+    );
+  }
   return (
     <main className="h-full p-2">
       <section className="h-full w-full bg-white rounded-lg p-3">
