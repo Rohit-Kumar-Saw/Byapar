@@ -20,7 +20,7 @@ import { useState } from "react";
 import CustomLoader from "../components/Loader";
 import { usePartyStore } from "../store/partyStore";
 import toast from "react-hot-toast";
-import { queryClient } from "../main";
+import { queryClient } from "../main.jsx";
 
 const DashboardPartiesPage = () => {
   const [searchQuery, setSearchQuery] = useState("");

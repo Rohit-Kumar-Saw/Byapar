@@ -68,15 +68,16 @@ const DashboardPartyPage = () => {
               <fieldset className="fieldset">
                 <select
                   onChange={handleSelectChange}
-                  defaultValue="Pick a browser"
+                  defaultValue="Sales Invoice"
                   className="select select-sm"
                 >
-                  <option >
-                    Sales Invoice
+                  <option value="Sales Invoice" disabled className="hidden">
+                    Create Sales Invoice
                   </option>
-                  <option >Quotation</option>
-                  <option>Proforma Invoice</option>
-                  <option>Sales Return</option>
+                  <option value="Sales Invoice">Sales Invoice</option>
+                  <option value="Quotation">Quotation</option>
+                  <option value="Proforma Invoice">Proforma Invoice</option>
+                  <option value="Sales Return">Sales Return</option>
                 </select>
               </fieldset>
               <Link to={`/dashboard/edit-party/${party?._id}`}>

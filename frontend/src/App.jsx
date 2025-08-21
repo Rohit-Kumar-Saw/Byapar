@@ -41,7 +41,6 @@ import DashboardAddPartyPage from "./pages/DashboardAddPartyPage";
 import HomePage from "./pages/HomePage";
 import { useQuery } from "@tanstack/react-query";
 import { axiosInstance } from "./config/axios";
-import CustomLoader from "./components/Loader";
 import { useAuthStore } from "./store/authStore";
 import DashboardPartyPage from "./pages/DashboardPartyPage";
 import PartyEditPage from "./components/Party/PartyEditPage";
@@ -49,6 +48,10 @@ import DashboardCreateSalesInvoice from "./pages/DashboardCreateSalesInvoice";
 import DashboardCreateSalesReturn from "./pages/DashboardCreateSalesReturn"
 import DashboardCreateQuotation from "./pages/DashboardCreateQuotation"
 import DashboardCreateProformaInvoice from "./pages/DashboardCreateProformaInvoice"
+import DashboardSalesInvoicePage from "./pages/DashboardSalesInvoicePage";
+import DashboardQuotationInvoiceForm from "./pages/DashboardQuotationInvoiceForm";
+import DashboardProformaInvoicePage from "./pages/DashboardProformaInvoicePage";
+import DashboardSalesReturnInvoicePage from "./pages/DashboardSalesInvoicePage";
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -56,6 +59,7 @@ function App() {
     queryFn: async () => {
       const res = await axiosInstance.get("/user/me");
       setUser(res.data?.user);
+      return res.data;
     },
   });
 
@@ -82,6 +86,26 @@ function App() {
           <Route path="/dashboard/parties/proformaInvoiceForm" element={<DashboardCreateProformaInvoice />}/>
           <Route path="/dashboard/parties/quotationInvoiceForm" element={<DashboardCreateQuotation />}/>
           <Route path="/dashboard/parties/salesReturnInvoiceForm" element={<DashboardCreateSalesReturn />}/>
+
+          <Route
+            path="/dashboard/parties/sales-invoice"
+            element={<DashboardSalesInvoicePage />}
+          />
+
+          <Route
+            path="/dashboard/parties/create-quotation"
+            element={<DashboardQuotationInvoiceForm />}
+          />
+
+          <Route
+            path="/dashboard/parties/proforma-invoice"
+            element={<DashboardProformaInvoicePage />}
+          />
+
+          <Route
+            path="/dashboard/parties/sales-return"
+            element={<DashboardSalesReturnInvoicePage />}
+          />
 
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
           <Route path="/dashboard/godown" element={<DashboardGodownPage />} />
