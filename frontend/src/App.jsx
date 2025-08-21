@@ -45,6 +45,10 @@ import CustomLoader from "./components/Loader";
 import { useAuthStore } from "./store/authStore";
 import DashboardPartyPage from "./pages/DashboardPartyPage";
 import PartyEditPage from "./components/Party/PartyEditPage";
+import DashboardCreateSalesInvoice from "./pages/DashboardCreateSalesInvoice";
+import DashboardCreateSalesReturn from "./pages/DashboardCreateSalesReturn"
+import DashboardCreateQuotation from "./pages/DashboardCreateQuotation"
+import DashboardCreateProformaInvoice from "./pages/DashboardCreateProformaInvoice"
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -74,6 +78,10 @@ function App() {
           <Route path="/dashboard/parties" element={<DashboardPartiesPage />} />
           
           <Route path="/dashboard/parties/:id" element={<DashboardPartyPage />}/>
+          <Route path="/dashboard/parties/salesInvoiceForm" element={<DashboardCreateSalesInvoice />}/>
+          <Route path="/dashboard/parties/proformaInvoiceForm" element={<DashboardCreateProformaInvoice />}/>
+          <Route path="/dashboard/parties/quotationInvoiceForm" element={<DashboardCreateQuotation />}/>
+          <Route path="/dashboard/parties/salesReturnInvoiceForm" element={<DashboardCreateSalesReturn />}/>
 
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
           <Route path="/dashboard/godown" element={<DashboardGodownPage />} />

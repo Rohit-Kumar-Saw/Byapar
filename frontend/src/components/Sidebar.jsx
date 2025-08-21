@@ -39,6 +39,7 @@ export const dashboardLinksItems = {
 const Sidebar = () => {
   const navigate = useNavigate();
   const { user, setUser } = useAuthStore();
+  
   const handleChange = (e) => {
     const selectedLink = e.target.value;
     if (selectedLink) navigate(selectedLink);
@@ -55,7 +56,7 @@ const Sidebar = () => {
 
   return (
     <>
-      <section className="bg-[var(--sidebar-background)] text-white/70 shadow-md max-h-screen overflow-y-auto hide-scrollbar border border-zinc-200 relative ">
+      <section className="bg-[var(--sidebar-background)] text-black shadow-md max-h-screen overflow-y-auto hide-scrollbar border border-zinc-200 relative ">
         {/* nav */}
         <motion.h1
           initial={{
@@ -137,8 +138,8 @@ const Sidebar = () => {
             {dashboardFields?.map((field, index) => (
               <motion.div key={index} variants={dashboardLinksItems}>
                 {field.label === "Items" ||
-                field.label === "Sales" ||
-                field.label === "Purchases" ? (
+                  field.label === "Sales" ||
+                  field.label === "Purchases" ? (
                   <div className="group flex items-center px-4 hover:text-[var(--primary-btn)] transition-all duration-200 ease-in-out">
                     <span className="group-hover:-translate-x-2 transition-all duration-200 ease-in-out">
                       {field.icon}
@@ -171,16 +172,15 @@ const Sidebar = () => {
                         field.label.toLowerCase() === "dashboard"
                           ? "/dashboard"
                           : `/dashboard/${field.label
-                              .toLowerCase()
-                              .replace(/\s+/g, "-")}`
+                            .toLowerCase()
+                            .replace(/\s+/g, "-")}`
                       }
                       className={({ isActive }) =>
                         `group px-4 flex items-center gap-5 text-xs py-2 cursor-pointer transition-all ease-in-out duration-150 
-                  ${
-                    isActive
-                      ? "bg-[var(--primary-btn)]/10 text-[var(--primary-btn)] scale-105 border-l-2"
-                      : "hover:bg-[var(--primary-btn)]/0 hover:text-[var(--primary-btn)] hover:scale-105"
-                  }`
+                  ${isActive
+                          ? "bg-[var(--primary-btn)]/10 text-[var(--primary-btn)] scale-105 border-l-2"
+                          : "hover:bg-[var(--primary-btn)]/0 hover:text-[var(--primary-btn)] hover:scale-105"
+                        }`
                       }
                     >
                       {field?.icon}
@@ -212,11 +212,10 @@ const Sidebar = () => {
                   to={field.link}
                   className={({ isActive }) =>
                     `group px-4 my-1 flex items-center gap-5 text-xs py-2 cursor-pointer transition-all ease-in-out duration-150 
-                  ${
-                    isActive
+                  ${isActive
                       ? "bg-[var(--primary-btn)]/10 text-[var(--primary-btn)] scale-105 border-l-2"
                       : "hover:bg-[var(--primary-btn)]/0 hover:text-[var(--primary-btn)] hover:scale-105"
-                  }`
+                    }`
                   }
                 >
                   {field?.icon}
@@ -245,11 +244,10 @@ const Sidebar = () => {
                   to={field.link}
                   className={({ isActive }) =>
                     `group px-4 my-1 flex items-center gap-5 text-xs py-2 cursor-pointer transition-all ease-in-out duration-150 
-                  ${
-                    isActive
+                  ${isActive
                       ? "bg-[var(--primary-btn)]/10 text-[var(--primary-btn)] scale-105 border-l-2"
                       : "hover:bg-[var(--primary-btn)]/0 hover:text-[var(--primary-btn)] hover:scale-105"
-                  }`
+                    }`
                   }
                 >
                   {field?.icon}
@@ -279,11 +277,10 @@ const Sidebar = () => {
                   to={field.link}
                   className={({ isActive }) =>
                     `group px-4 my-1 flex items-center gap-5 text-xs text-nowrap py-2 cursor-pointer transition-all ease-in-out duration-150 
-                  ${
-                    isActive
+                  ${isActive
                       ? "bg-[var(--primary-btn)]/10 text-[var(--primary-btn)] scale-105 border-l-2"
                       : "hover:bg-[var(--primary-btn)]/0 hover:text-[var(--primary-btn)] hover:scale-105"
-                  }`
+                    }`
                   }
                 >
                   {field?.icon}

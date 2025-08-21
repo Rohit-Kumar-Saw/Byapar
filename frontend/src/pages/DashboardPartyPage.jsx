@@ -27,6 +27,28 @@ const DashboardPartyPage = () => {
     },
   });
 
+
+  const handleSelectChange = (e) => {
+    if (e.target.value === "Sales Invoice") {
+
+      navigate("/dashboard/parties/salesInvoiceForm")
+    }
+    if (e.target.value === "Proforma Invoice") {
+
+      navigate("/dashboard/parties/proformaInvoiceForm")
+    }
+    if (e.target.value === "Quotation") {
+
+      navigate("/dashboard/parties/quotationInvoiceForm")
+    }
+    if (e.target.value === "Sales Return") {
+
+      navigate("/dashboard/parties/salesReturnInvoiceForm")
+    }
+  }
+
+
+
   return (
     <main className="h-full p-2">
       <div className="h-full w-full bg-white rounded-lg p-3">
@@ -45,11 +67,14 @@ const DashboardPartyPage = () => {
             <div className="flex items-center gap-3 text-sm">
               <fieldset className="fieldset">
                 <select
+                  onChange={handleSelectChange}
                   defaultValue="Pick a browser"
                   className="select select-sm"
                 >
-                  <option>Sales Invoice</option>
-                  <option>Quotation</option>
+                  <option >
+                    Sales Invoice
+                  </option>
+                  <option >Quotation</option>
                   <option>Proforma Invoice</option>
                   <option>Sales Return</option>
                 </select>
@@ -68,10 +93,9 @@ const DashboardPartyPage = () => {
           {dashboardSinglePartyMenus.map((menu) => (
             <button
               key={menu.id}
-              className={`flex items-center text-xs mt-5 gap-3 p-3 cursor-pointer ${
-                selectedMenu === menu.title.toLowerCase() &&
+              className={`flex items-center text-xs mt-5 gap-3 p-3 cursor-pointer ${selectedMenu === menu.title.toLowerCase() &&
                 "text-[var(--secondary-text-color)]  border-b"
-              } `}
+                } `}
               onClick={() => handleSelectedMenu(menu.title)}
             >
               {menu.icon} {menu.title}
