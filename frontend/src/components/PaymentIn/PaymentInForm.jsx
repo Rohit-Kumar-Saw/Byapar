@@ -1,5 +1,4 @@
 import { ArrowLeft, Calendar } from "lucide-react";
-import "cally";
 import { useState } from "react";
 import { DayPicker } from "react-day-picker";
 import { usePartyStore } from "../../store/partyStore";

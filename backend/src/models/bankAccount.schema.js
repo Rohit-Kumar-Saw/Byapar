@@ -7,14 +7,9 @@ export const bankAccountSchema = new mongoose.Schema({
   },
   openingBalance: {
     type: Number,
-<<<<<<< HEAD
-  },
-  asOfDate: {
-=======
     default: 0,
   },
   paymentAsOfDate: {
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     type: Date,
     required: true,
   },
@@ -22,10 +17,6 @@ export const bankAccountSchema = new mongoose.Schema({
     type: Number,
     required: [true, "Bank account number is required"],
   },
-<<<<<<< HEAD
-
-=======
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
   ifscCode: {
     type: String,
     required: [true, "IFSC code is required"],

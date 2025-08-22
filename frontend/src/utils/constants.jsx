@@ -1,6 +1,9 @@
 import p1 from "../assets/p1.png";
 import p2 from "../assets/p2.png";
 import p3 from "../assets/p3.png";
+import Theme1 from "../assets/Theme1.png"
+import Theme2 from "../assets/Theme2.png"
+import Theme3 from "../assets/Theme3.png"
 import {
   FileBox,
   PackageCheck,
@@ -537,3 +540,21 @@ export const dashboardSinglePartyMenus = [
     icon: <TbReportAnalytics />,
   },
 ];
+
+export const templateThemes = [
+  {
+    id:1,
+    title:"Stylish",
+    img:Theme1
+  },
+  {
+    id:2,
+    title:"Luxury",
+    img:Theme1
+  },
+  {
+    id:3,
+    title:"Advanced",
+    img:Theme1
+  }
+]

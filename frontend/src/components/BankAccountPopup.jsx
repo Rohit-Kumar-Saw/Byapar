@@ -2,7 +2,7 @@ import { FaPlus } from "react-icons/fa6";
 
 const BankAccountPopup = () => {
   return (
-    <>
+    <div className="">
       <button
         className="text-[var(--primary-btn)] text-xs flex items-center gap-2 p-2"
         onClick={() => document.getElementById("my_modal_3").showModal()}
@@ -11,8 +11,10 @@ const BankAccountPopup = () => {
         Add Bank Account
       </button>
 
+     
+
       <dialog id="my_modal_3" className="modal text-xs">
-        <div className="modal-box ">
+        <div className="modal-box border">
           <form method="dialog">
             {/* if there is a button in form, it will close the modal */}
             <button className="btn btn-sm btn-circle btn-ghost absolute right-2 top-4">
@@ -93,7 +95,8 @@ const BankAccountPopup = () => {
           </div>
         </div>
       </dialog>
-    </>
+      </div>
+   
   );
 };
 

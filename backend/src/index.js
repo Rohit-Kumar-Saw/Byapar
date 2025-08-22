@@ -8,7 +8,7 @@ import businessRoutes from "./routes/business.routes.js";
 import paymentInRoutes from "./routes/paymentIn.routes.js";
 import { loginViaGoogleCallback } from "./controllers/user.controller.js";
 import cookieParser from "cookie-parser";
-import bankAccountRoutes from "./routes/bankAccount.routes.js"
+import bankAccountRoutes from "./routes/bankAccount.routes.js";
 
 dotenv.config();
 const PORT = process.env.PORT || 8000;
@@ -30,16 +30,12 @@ app.use("/api/v1/business", businessRoutes);
 app.use("/api/v1/user", userRoutes);
 app.use("/auth/google/callback", loginViaGoogleCallback);
 app.use("/api/v1/parties", partyRoutes);
-<<<<<<< HEAD
-app.use("/api/v1/business", businessRoutes);
-app.use("/api/v1/bankAccount",bankAccountRoutes );
-=======
+app.use("/api/v1/bankAccount", bankAccountRoutes);
 app.use("/api/v1/payment-in", paymentInRoutes);
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
 
 app.listen(PORT, () => {
   connectDB();
   console.log(
-    `Server is running on port : https://srv624601.hstgr.cloud/Bharat-Chatbot-backend:${PORT}`
+    `Server is running on port : ${PORT}`
   );
 });

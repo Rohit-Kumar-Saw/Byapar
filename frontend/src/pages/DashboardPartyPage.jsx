@@ -31,19 +31,19 @@ const DashboardPartyPage = () => {
   const handleSelectChange = (e) => {
     if (e.target.value === "Sales Invoice") {
 
-      navigate("/dashboard/parties/salesInvoiceForm")
+      navigate("/dashboard/parties/sales-invoice")
     }
     if (e.target.value === "Proforma Invoice") {
 
-      navigate("/dashboard/parties/proformaInvoiceForm")
+      navigate("/dashboard/parties/proforma-invoice")
     }
     if (e.target.value === "Quotation") {
 
-      navigate("/dashboard/parties/quotationInvoiceForm")
+      navigate("/dashboard/parties/create-quotation")
     }
     if (e.target.value === "Sales Return") {
 
-      navigate("/dashboard/parties/salesReturnInvoiceForm")
+      navigate("/dashboard/parties/sales-return")
     }
   }
 

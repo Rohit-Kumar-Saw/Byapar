@@ -44,14 +44,13 @@ import { axiosInstance } from "./config/axios";
 import { useAuthStore } from "./store/authStore";
 import DashboardPartyPage from "./pages/DashboardPartyPage";
 import PartyEditPage from "./components/Party/PartyEditPage";
-import DashboardCreateSalesInvoice from "./pages/DashboardCreateSalesInvoice";
-import DashboardCreateSalesReturn from "./pages/DashboardCreateSalesReturn"
-import DashboardCreateQuotation from "./pages/DashboardCreateQuotation"
-import DashboardCreateProformaInvoice from "./pages/DashboardCreateProformaInvoice"
 import DashboardSalesInvoicePage from "./pages/DashboardSalesInvoicePage";
 import DashboardQuotationInvoiceForm from "./pages/DashboardQuotationInvoiceForm";
 import DashboardProformaInvoicePage from "./pages/DashboardProformaInvoicePage";
 import DashboardSalesReturnInvoicePage from "./pages/DashboardSalesInvoicePage";
+import InvoiveTemplate1 from "./components/InvoiceTemplate/InvoiveTemplate1";
+import InvoiceTemplate2 from "./components/InvoiceTemplate/InvoiceTemplate2";
+import InvoiceTemplate3 from "./components/InvoiceTemplate/InvoiceTemplate3";
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -80,12 +79,10 @@ function App() {
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="/dashboard/parties" element={<DashboardPartiesPage />} />
-          
-          <Route path="/dashboard/parties/:id" element={<DashboardPartyPage />}/>
-          <Route path="/dashboard/parties/salesInvoiceForm" element={<DashboardCreateSalesInvoice />}/>
-          <Route path="/dashboard/parties/proformaInvoiceForm" element={<DashboardCreateProformaInvoice />}/>
-          <Route path="/dashboard/parties/quotationInvoiceForm" element={<DashboardCreateQuotation />}/>
-          <Route path="/dashboard/parties/salesReturnInvoiceForm" element={<DashboardCreateSalesReturn />}/>
+          <Route
+            path="/dashboard/parties/:id"
+            element={<DashboardPartyPage />}
+          />
 
           <Route
             path="/dashboard/parties/sales-invoice"
@@ -194,6 +191,11 @@ function App() {
             element={<DashboardManageBusinessPage />}
           />
           <Route path="/dashboard/invoice" element={<DashboardInvoicePage />} />
+          <Route path="/dashboard/invoice/invoiceTemplate1" element={<InvoiveTemplate1 />} />
+          <Route path="/dashboard/invoice/invoiceTemplate2" element={<InvoiceTemplate2 />} />
+          <Route path="/dashboard/invoice/invoiceTemplate3" element={<InvoiceTemplate3 />} />
+          
+
           <Route
             path="/dashboard/print"
             element={<DashboardPrintSettingsPage />}

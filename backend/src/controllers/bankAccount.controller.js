@@ -27,10 +27,7 @@ export async function createBankAccount(req, res) {
       accountHolderName,
       ifscCode,
     });
-<<<<<<< HEAD
-=======
     
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     // IF EXISTS, RETURN FAILURE RESPONSE
     if (customerExists) {
       return res
@@ -47,21 +44,11 @@ export async function createBankAccount(req, res) {
     }
 
     // RETURN SUCCESS RESPONSE
-<<<<<<< HEAD
-    return res
-      .status(200)
-      .json({
-        success: true,
-        msg: "Bank Account created successfully",
-        bankAccount,
-      });
-=======
     return res.status(200).json({
       success: true,
       msg: "Bank Account created successfully",
       bankAccount,
     });
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
   } catch (error) {
     console.log("Error in creating business ", error);
     return res
@@ -70,11 +57,6 @@ export async function createBankAccount(req, res) {
   }
 }
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
 // DELETE BANK ACCOUNT
 export async function deleteBankAccount(req, res) {
   try {
@@ -88,24 +70,6 @@ export async function deleteBankAccount(req, res) {
     // FIND THE BANK ACCOUNT BASED ON THE ID AND DELETE IT
     const bankAccount = await BankAccount.findByIdAndDelete(id);
     if (!bankAccount) {
-<<<<<<< HEAD
-      return res
-        .status(400)
-        .json({
-          success: false,
-          msg: "Bank account details could not be deleted",
-        });
-    }
-
-    // RETURN SUCCESS RESPONSE
-    return res
-      .status(200)
-      .json({
-        success: true,
-        msg: "Bank account details deleted",
-        bankAccount,
-      });
-=======
       return res.status(400).json({
         success: false,
         msg: "Bank account details could not be deleted",
@@ -118,7 +82,6 @@ export async function deleteBankAccount(req, res) {
       msg: "Bank account details deleted",
       bankAccount,
     });
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
   } catch (error) {
     console.log("Error in deleting bank account details", error);
     return res
@@ -127,12 +90,6 @@ export async function deleteBankAccount(req, res) {
   }
 }
 
-<<<<<<< HEAD
-
-
-
-=======
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
 // UPDATE BANK ACCOUNT DETAILS
 export async function updateBankAccountDetails(req, res) {
   try {
@@ -145,15 +102,11 @@ export async function updateBankAccountDetails(req, res) {
     }
 
     // FIND THE BANK ACCOUNT BASED ON THE ID AND UPDATE
-<<<<<<< HEAD
-    const updateBankAccountDetails = await BankAccount.findByIdAndUpdate(id,req.body,{new: true,});
-=======
     const updateBankAccountDetails = await BankAccount.findByIdAndUpdate(
       id,
       req.body,
       { new: true }
     );
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     if (!updateBankAccountDetails) {
       return res.status(400).json({
         success: false,
@@ -175,11 +128,6 @@ export async function updateBankAccountDetails(req, res) {
   }
 }
 
-<<<<<<< HEAD
-
-
-=======
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
 // GET BANK ACCOUNT DETAILS API
 export async function getBankAccountDetails(req, res) {
   try {
@@ -194,24 +142,6 @@ export async function getBankAccountDetails(req, res) {
     // FIND THE BANK ACCOUNT BASED ON THE ID AND UPDATE
     const displayBankAccountDetails = await BankAccount.findById(id);
     if (!displayBankAccountDetails) {
-<<<<<<< HEAD
-      return res
-        .status(400)
-        .json({
-          success: false,
-          msg: "Bank Account Details could not be display",
-        });
-    }
-
-    // RETURN SUCCESS RESPONSE
-    return res
-      .status(200)
-      .json({
-        success: true,
-        msg: "Bank Account details updated",
-        displayBankAccountDetails,
-      });
-=======
       return res.status(400).json({
         success: false,
         msg: "Bank Account Details could not be display",
@@ -224,15 +154,10 @@ export async function getBankAccountDetails(req, res) {
       msg: "Bank Account details updated",
       displayBankAccountDetails,
     });
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
   } catch (error) {
     console.log("Error in display Bank Account details", error);
     return res
       .status(500)
       .json({ success: false, msg: "Internal server error" });
   }
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e

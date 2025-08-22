@@ -156,18 +156,6 @@ export const businessSchema = z.object({
 });
 
 export const bankAccountSchema = z.object({
-<<<<<<< HEAD
-  accountName: z
-    .string()
-    .min(1, "Account name is required"),
-
-  openingBalance: z
-    .number()
-    .optional(0),
-
-  asOfDate: z.preprocess(
-    (arg) => (typeof arg === "string" || arg instanceof Date ? new Date(arg) : arg),
-=======
   accountName: z.string().min(1, "Account name is required"),
 
   openingBalance: z.number().optional(0),
@@ -175,7 +163,6 @@ export const bankAccountSchema = z.object({
   asOfDate: z.preprocess(
     (arg) =>
       typeof arg === "string" || arg instanceof Date ? new Date(arg) : arg,
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     z.date({
       required_error: "As of date is required",
       invalid_type_error: "Invalid date format",
@@ -184,25 +171,6 @@ export const bankAccountSchema = z.object({
 
   bankAccountNumber: z
     .string()
-<<<<<<< HEAD
-    .regex(/^\d{9,18}$/, "Bank account number must be 9–18 digits"), 
-
-  ifscCode: z
-    .string()
-    .regex(/^[A-Z]{4}0[A-Z0-9]{6}$/, "Invalid IFSC code format"), 
-
-  bankAndBranchName: z
-    .string()
-    .min(1, "Bank name & Branch name are required"),
-
-  accountHolderName: z
-    .string()
-    .min(1, "Account holder name is required"),
-
-  upiId: z
-    .string()
-    .regex(/^[\w.-]{2,256}@[a-zA-Z]{2,64}$/, "Invalid UPI ID format") 
-=======
     .regex(/^\d{9,18}$/, "Bank account number must be 9–18 digits"),
 
   ifscCode: z
@@ -216,35 +184,20 @@ export const bankAccountSchema = z.object({
   upiId: z
     .string()
     .regex(/^[\w.-]{2,256}@[a-zA-Z]{2,64}$/, "Invalid UPI ID format")
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     .optional(),
 
   partyId: z
     .string()
-<<<<<<< HEAD
-    .regex(/^[0-9a-fA-F]{24}$/, "Invalid Party ID") 
-=======
     .regex(/^[0-9a-fA-F]{24}$/, "Invalid Party ID")
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     .optional(),
 
   clientId: z
     .string()
-<<<<<<< HEAD
-    .regex(/^[0-9a-fA-F]{24}$/, "Invalid Client ID") 
-=======
     .regex(/^[0-9a-fA-F]{24}$/, "Invalid Client ID")
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
     .optional(),
 });
 
 
-<<<<<<< HEAD
-
-
-
-
-=======
 export const paymentInSchema = z.object({
   partyName: z
     .string()
@@ -277,4 +230,3 @@ export const paymentInSchema = z.object({
     .max(100, "Notes must be at most 100 characters long")
     .optional(),
 });
->>>>>>> 5d49c4ce68e1503ceb1b02e73014747135b4c23e
