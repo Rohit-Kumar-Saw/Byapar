@@ -550,11 +550,11 @@ export const templateThemes = [
   {
     id:2,
     title:"Luxury",
-    img:Theme1
+    img:Theme2
   },
   {
     id:3,
     title:"Advanced",
-    img:Theme1
+    img:Theme3
   }
 ]

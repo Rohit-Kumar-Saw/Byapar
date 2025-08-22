@@ -1,4 +1,5 @@
 import InvoiceTemplate2 from "../components/InvoiceTemplate/InvoiceTemplate2";
+import { templateThemes } from "../utils/constants";
 
 const DashboardInvoicePage = () => {
   return (
@@ -20,6 +21,8 @@ const DashboardInvoicePage = () => {
         <div className=" border bg-amber-300 overflow-y-auto mr-2 rounded-md w-4/10">
           {/* Right content goes here */}
           <div className="border-b border-b-black-300 pt-40">
+           
+
              
           </div>
           
