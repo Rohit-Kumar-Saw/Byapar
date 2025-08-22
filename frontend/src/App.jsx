@@ -48,9 +48,14 @@ import DashboardSalesInvoicePage from "./pages/DashboardSalesInvoicePage";
 import DashboardQuotationInvoiceForm from "./pages/DashboardQuotationInvoiceForm";
 import DashboardProformaInvoicePage from "./pages/DashboardProformaInvoicePage";
 import DashboardSalesReturnInvoicePage from "./pages/DashboardSalesInvoicePage";
+<<<<<<< HEAD
 import InvoiveTemplate1 from "./components/InvoiceTemplate/InvoiveTemplate1";
 import InvoiceTemplate2 from "./components/InvoiceTemplate/InvoiceTemplate2";
 import InvoiceTemplate3 from "./components/InvoiceTemplate/InvoiceTemplate3";
+=======
+import DashboardItemsBasicDetailPage from "./pages/Items/DashboardItemsBasicDetailPage";
+import DashboardItemsSidebar from "./pages/Items/DashboardItemsSidebar";
+>>>>>>> 3c2c24e3f8604287b199d14ef18b150c7237f996
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -105,6 +110,11 @@ function App() {
           />
 
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
+          <Route
+            path="/dashboard/items/basic-details"
+            element={<DashboardItemsSidebar />}
+          />
+
           <Route path="/dashboard/godown" element={<DashboardGodownPage />} />
 
           <Route
