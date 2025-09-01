@@ -18,6 +18,7 @@ export const userCredentialSchema = new mongoose.Schema(
       enum: ["retailer", "wholeseller"],
       default: "retailer",
     },
+
     loginBy: {
       type: String,
       required: true,
@@ -35,10 +36,19 @@ export const userCredentialSchema = new mongoose.Schema(
       type: Date,
       required: true,
     },
-    role:{
-      type:String,
-      enum:['admin', 'subadmin', 'cashier', 'account']
-    }
+    name: {
+      type: String,
+    },
+    email: {
+      type: String,
+    },
+    contact: {
+      type: String,
+    },
+    role: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "UserRole",
+    },
   },
   { timestamps: true }
 );

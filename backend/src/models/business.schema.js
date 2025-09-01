@@ -41,8 +41,8 @@ const businessSchema = new mongoose.Schema({
     type: String,
   },
   gstRegistered: {
-    type: String,
-    default: "no",
+    type: Boolean,
+    default: false,
   },
   gstNumber: {
     type: String,
@@ -64,6 +64,10 @@ const businessSchema = new mongoose.Schema({
   },
   signature: {
     type: String,
+  },
+  clientId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "UserCredential",
   },
 });
 

@@ -50,6 +50,9 @@ import DashboardProformaInvoicePage from "./pages/DashboardProformaInvoicePage";
 import DashboardSalesReturnInvoicePage from "./pages/DashboardSalesInvoicePage";
 import DashboardItemsBasicDetailPage from "./pages/Items/DashboardItemsBasicDetailPage";
 import DashboardItemsSidebar from "./pages/Items/DashboardItemsSidebar";
+import SingleItemPage from "./components/Items/SingleItemPage";
+import DashboardAllTransactionsPage from "./pages/DashboardAllTransactionsPage";
+import DashboardCreatePaymentOutPage from "./pages/Purchases/DashboardCreatePaymentOutPage";
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -84,13 +87,13 @@ function App() {
           />
 
           <Route
-            path="/dashboard/parties/sales-invoice"
-            element={<DashboardSalesInvoicePage />}
+            path="/dashboard/all-transactions"
+            element={<DashboardAllTransactionsPage />}
           />
 
           <Route
-            path="/dashboard/parties/create-quotation"
-            element={<DashboardQuotationInvoiceForm />}
+            path="/dashboard/parties/sales-invoice"
+            element={<DashboardSalesInvoicePage />}
           />
 
           <Route
@@ -104,6 +107,8 @@ function App() {
           />
 
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
+          <Route path="/dashboard/items/:id" element={<SingleItemPage />} />
+
           <Route
             path="/dashboard/items/basic-details"
             element={<DashboardItemsSidebar />}
@@ -126,6 +131,10 @@ function App() {
           <Route
             path="/dashboard/payment-out"
             element={<DashboardPaymentOutPage />}
+          />
+          <Route
+            path="/dashboard/create-payment-out"
+            element={<DashboardCreatePaymentOutPage />}
           />
 
           <Route
@@ -153,6 +162,10 @@ function App() {
           <Route
             path="/dashboard/quotations"
             element={<DashboardQuotationPage />}
+          />
+          <Route
+            path="/dashboard/create-quotation"
+            element={<DashboardQuotationInvoiceForm />}
           />
           <Route
             path="/dashboard/payment-in"
