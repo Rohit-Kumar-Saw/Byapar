@@ -40,6 +40,7 @@ export async function login(req, res) {
     
     // 3. Send OTP via email to user.
     await sendOTPviaMail(email, otp);
+
    
     //Response for login request through otp
     return res.status(200).json({
@@ -106,6 +107,7 @@ export async function verifyOTP(req, res) {
       httpOnly: true,
       maxAge: 60 * 60 * 1000,
     });
+    
 
     return res
       .status(200)
@@ -183,6 +185,7 @@ export async function loginViaGoogleCallback(req, res) {
       {
         id: user._id,
         email: user.email,
+        role:user.role,
       },
       process.env.JWT_SECRET,
       { expiresIn: "24h" }
@@ -230,3 +233,5 @@ export async function logoutUser(req, res) {
     return res.status(500).json({ msg: "Failed to logout user" });
   }
 }
+
+

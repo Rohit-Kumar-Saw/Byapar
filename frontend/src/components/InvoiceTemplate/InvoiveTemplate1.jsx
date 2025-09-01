@@ -1,19 +1,19 @@
 
 
-const InvoiveTemplate1 = () => {
+const InvoiveTemplate1 = ({ color, textColor }) => {
     return (
 
         <div className="p-6 max-w-4xl mx-auto bg-white shadow-lg border border-gray-200">
             {/* Header */}
             <div className="flex justify-between items-center mb-4">
-                <h1 className="text-2xl font-bold text-red-600">Business Name</h1>
+                <h1  className="text-2xl font-bold">Business Name</h1>
                 <div className="text-right">
-                    <p className="text-sm">Mobile: 6203228152</p>
+                    <p className="text-md font-bold">Mobile: 6203228152</p>
                 </div>
             </div>
 
             {/* Invoice Info */}
-            <div className="bg-red-600 text-white px-4 py-2 flex space-x-40 font-semibold">
+            <div style={{ backgroundColor: color || "#E7000B", color: textColor }}  className="text-white px-4 py-2 flex space-x-40 font-semibold">
                 <p>Invoice Number : <span className="font-semibold">AABBCCDD/202</span></p>
                 <p>Invoice Date : 17/01/2023</p>
                 <p>Due Date : 16/02/2023</p>
@@ -21,7 +21,7 @@ const InvoiveTemplate1 = () => {
             </div>
 
             {/* Bill To & Ship To */}
-            <div className="grid grid-cols-2 gap-8 border border-t-0 border-gray-300 p-4 text-sm">
+            <div style={{ borderColor: color || "#E7000B" }} className="grid grid-cols-2 gap-8 border border-t-0  p-4 text-sm">
                 <div>
                     <h2 className="font-semibold">BILL TO</h2>
                     <p>Sample Party</p>
@@ -36,9 +36,9 @@ const InvoiveTemplate1 = () => {
             </div>
 
             {/* Items Table */}
-            <table className="w-full mt-4 border border-gray-300 text-sm">
-                <thead className="bg-red-600 text-white">
-                    <tr>
+            <table style={{ borderColor: color || "#E7000B" }}  className="w-full mt-4 border text-sm">
+                <thead style={{ backgroundColor: color || "#E7000B", color: textColor }}  className=" text-white">
+                    <tr style={{ borderColor: color || "#E7000B" }}>
                         <th className="p-2 text-left">ITEMS</th>
                         <th className="p-2 text-left">HSN</th>
                         <th className="p-2 text-left">QTY.</th>
@@ -48,18 +48,18 @@ const InvoiveTemplate1 = () => {
                     </tr>
                 </thead>
                 <tbody>
-                    <tr className="border-b">
+                    <tr className="border-b" style={{ borderColor: color || "#E7000B" }}>
                         <td className="p-2">
                             <p>SAMSUNG A30</p>
                             <span className="text-xs text-gray-500">samsung phone</span>
                         </td>
-                        <td className="p-2">1234</td>
+                        <td className="p-2" style={{ borderColor: color || "#E7000B" }}>1234</td>
                         <td className="p-2">1 PCS</td>
                         <td className="p-2">10,000</td>
                         <td className="p-2">1,800 (18%)</td>
                         <td className="p-2">11,800</td>
                     </tr>
-                    <tr className="border-b">
+                    <tr className="border-b" style={{ borderColor: color || "#E7000B" }}>
                         <td className="p-2">
                             <p>PARLE-G 200G</p>
                             <span className="text-xs text-gray-500">best biscuit</span>
@@ -70,7 +70,7 @@ const InvoiveTemplate1 = () => {
                         <td className="p-2">17.14 (5%)</td>
                         <td className="p-2">360</td>
                     </tr>
-                    <tr>
+                    <tr style={{ borderColor: color || "#E7000B" }}>
                         <td className="p-2">
                             <p>PUMA BLUE ROUND NECK T-SHIRT</p>
                         </td>
@@ -84,7 +84,7 @@ const InvoiveTemplate1 = () => {
             </table>
 
             {/* Subtotal */}
-            <div className="flex justify-between items-center mt-4 border-t pt-2 ">
+            <div className="flex justify-between items-center mt-4 border-t pt-2 " style={{ borderColor: color || "#E7000B" }}>
                 <span className="font-semibold">SUBTOTAL</span>
                 <div className="flex space-x-13 pr-12">
                     <p>₹ 1,907.14</p>
@@ -103,13 +103,13 @@ const InvoiveTemplate1 = () => {
                         <li>All disputes are subject to [ENTER_YOUR_CITY_NAME] jurisdiction only</li>
                     </ol>
                 </div>
-                <div className="border border-gray-300 p-4">
+                <div className="border border-gray-300 p-4" style={{ borderColor: color || "#E7000B" }}>
                     <p>Taxable Amount: ₹ 12,142.86</p>
                     <p>CGST @2.5%: ₹ 53.57</p>
                     <p>SGST @2.5%: ₹ 53.57</p>
                     <p>CGST @9%: ₹ 900</p>
                     <p>SGST @9%: ₹ 900</p>
-                    <hr className="my-2" />
+                    <hr className="my-2" style={{ borderColor: color || "#E7000B" }} />
                     <p className="font-semibold">Total Amount: ₹ 14,050</p>
                     <p>Received Amount: ₹ 4,453.5</p>
                     <p className="font-bold">Balance: ₹ 9,596.5</p>

@@ -1,17 +1,17 @@
 import React from 'react'
 
-const InvoiceTemplate2 = () => {
+const InvoiceTemplate2 = ({ color, textColor}) => {
     return (
 
-        <div className="p-6 max-w-4xl mx-auto bg-white border border-yellow-600 shadow-lg rounded-md">
+        <div style={{ borderColor: color || "#1C398E" }} className="p-6 max-w-4xl mx-auto border shadow-lg rounded-md">
             {/* Header */}
-            <div className="flex justify-between border-b pb-2">
+            <div style={{ borderColor: color || "#1C398E" }} className="flex justify-between border-b pb-2">
                 <div>
-                    <h1 className="text-2xl font-bold text-blue-900">Business Name</h1>
+                    <h1  className="text-2xl font-bold">Business Name</h1>
                     <p className="text-sm py-2">📞 6203228152</p>
                 </div>
                 <div className="text-right">
-                    <p className="text-lg text-blue-900 font-semibold">TAX INVOICE</p>
+                    <p className="text-lg  font-semibold">TAX INVOICE</p>
                     
                 </div>
             </div>
@@ -24,66 +24,69 @@ const InvoiceTemplate2 = () => {
             </div>
 
             {/* Bill To & Ship To */}
-            <div className="grid grid-cols-2 border mt-4 text-sm">
-                <div className="p-3 border-r">
-                    <h2 className="font-semibold text-blue-900">Bill To</h2>
+            <div style={{ borderColor: color || "#1C398E" }} className="grid grid-cols-2 border mt-4 text-sm">
+                <div style={{ borderColor: color || "#1C398E" }} className="p-3 border-r">
+                    <h2 style={{ color: textColor }} className="font-semibold">Bill To</h2>
                     <p className="font-semibold">Sample Party</p>
                     <p>No F2, Outer Circle, Connaught Circus, New Delhi, DELHI 110001</p>
                     <p><b>Mobile:</b> 7400417400</p>
                     <p><b>GSTIN:</b> 07ABCCH2702H4ZZ</p>
                 </div>
                 <div className="p-3">
-                    <h2 className="font-semibold text-blue-900">Ship To</h2>
+                    <h2 style={{ color: textColor }}  className="font-semibold">Ship To</h2>
                     <p>1234123 324324234, Bengaluru</p>
                 </div>
             </div>
 
             {/* Items Table */}
-            <table className="w-full mt-6 text-sm border border-yellow-600">
-                <thead className="bg-yellow-100">
+            <table style={{ borderColor: color || "#1C398E" }}  className="w-full mt-6 text-sm border border-collapse">
+                <thead style={{
+                    backgroundColor: color || "#E7000B",
+                    color: textColor, borderColor: color || "#1C398E"
+                }} className="">
                     <tr>
-                        <th className="border p-2">No</th>
-                        <th className="border p-2">Items</th>
-                        <th className="border p-2">HSN No.</th>
-                        <th className="border p-2">Qty.</th>
-                        <th className="border p-2">Rate</th>
-                        <th className="border p-2">Tax</th>
-                        <th className="border p-2">Total</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>No</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>Items</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>HSN No.</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>Qty.</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>Rate</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>Tax</th>
+                        <th className="border p-2"style={{ borderColor: color || "#1C398E" }}>Total</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr>
-                        <td className="border p-2 text-center">1</td>
-                        <td className="border p-2">
+                        <td className="border p-2 text-center" style={{ borderColor: color || "#1C398E" }}>1</td>
+                        <td className="border p-2" style={{ borderColor: color || "#1C398E" }}>
                             Samsung A30 <br />
-                            <span className="text-xs text-gray-500">samsung phone</span>
+                            <span className="text-xs">samsung phone</span>
                         </td>
-                        <td className="border p-2">1234</td>
-                        <td className="border p-2">1 PCS</td>
-                        <td className="border p-2">10,000</td>
-                        <td className="border p-2">1,800 (18%)</td>
-                        <td className="border p-2">11,800</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>1234</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>1 PCS</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>10,000</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>1,800 (18%)</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>11,800</td>
                     </tr>
                     <tr>
-                        <td className="border p-2 text-center">2</td>
-                        <td className="border p-2">
+                        <td className="border p-2 text-center"style={{ borderColor: color || "#1C398E" }}>2</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>
                             Parle-G 200g <br />
-                            <span className="text-xs text-gray-500">best biscuit</span>
+                            <span className="text-xs ">best biscuit</span>
                         </td>
-                        <td className="border p-2">40511209</td>
-                        <td className="border p-2">1 BOX</td>
-                        <td className="border p-2">342.86</td>
-                        <td className="border p-2">17.14 (5%)</td>
-                        <td className="border p-2">360</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>40511209</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>1 BOX</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>342.86</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>17.14 (5%)</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>360</td>
                     </tr>
                     <tr>
-                        <td className="border p-2 text-center">3</td>
-                        <td className="border p-2">Puma Blue Round Neck T-Shirt</td>
-                        <td className="border p-2">2032</td>
-                        <td className="border p-2">2 PCS</td>
-                        <td className="border p-2">900</td>
-                        <td className="border p-2">90 (5%)</td>
-                        <td className="border p-2">1,890</td>
+                        <td className="border p-2 text-center"style={{ borderColor: color || "#1C398E" }}>3</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>Puma Blue Round Neck T-Shirt</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>2032</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>2 PCS</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>900</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>90 (5%)</td>
+                        <td className="border p-2"style={{ borderColor: color || "#1C398E" }}>1,890</td>
                     </tr>
                 </tbody>
             </table>
@@ -110,16 +113,16 @@ const InvoiceTemplate2 = () => {
                         </li>
                     </ol>
                 </div>
-                <div className="border border-yellow-600 p-4 rounded-md">
+                <div style={{ borderColor: color || "#1C398E" }} className="border  p-4 rounded-md">
                     <p>Taxable Amount: ₹ 12,142.86</p>
                     <p>CGST @2.5%: ₹ 53.57</p>
                     <p>SGST @2.5%: ₹ 53.57</p>
                     <p>CGST @9%: ₹ 900</p>
                     <p>SGST @9%: ₹ 900</p>
-                    <hr className="my-2 border-yellow-600" />
+                    <hr style={{ borderColor: color || "#1C398E" }} className="my-2 " />
                     <p className="font-semibold">Total Amount: ₹ 14,050</p>
                     <p>Received Amount: ₹ 4,453.5</p>
-                    <p className="font-bold text-red-600">Balance: ₹ 9,596.5</p>
+                    <p className="font-bold">Balance: ₹ 9,596.5</p>
                 </div>
             </div>
 
