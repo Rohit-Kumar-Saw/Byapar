@@ -10,7 +10,8 @@ const paymentInSchema = new mongoose.Schema({
     required: [true, "Payment Amount is required"],
   },
   paymentDate: {
-    type: String,
+    type: Date, // better use Date type instead of string
+    default: Date.now,
   },
   paymentMode: {
     type: String,
@@ -31,6 +32,20 @@ const paymentInSchema = new mongoose.Schema({
   notes: {
     type: String,
   },
+
+  //  keep track of which invoices got settled
+  settledInvoices: [
+    {
+      invoiceId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Invoice",
+      },
+      settledAmount: {
+        type: Number,
+        required: true,
+      },
+    },
+  ],
 });
 
 export const PaymentIn = mongoose.model("PaymentIn", paymentInSchema);
