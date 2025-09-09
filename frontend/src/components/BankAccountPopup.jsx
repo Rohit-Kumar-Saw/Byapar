@@ -1,6 +1,41 @@
+import { useMutation } from "@tanstack/react-query";
+import { useState } from "react";
 import { FaPlus } from "react-icons/fa6";
+import { axiosInstance } from "../config/axios";
 
-const BankAccountPopup = () => {
+const BankAccountPopup = ({partyName}) => {
+  console.log(partyName)
+  const [data, setData] = useState({
+    accountNumber: "",
+    reEnterAccountNumber: "",
+    ifscCode: "",
+    bankAndBranchName: "",
+    accountHolderName: "",
+    upiID: "",
+    partyName:partyName,
+  })
+  console.log(data)
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  const mutation = useMutation({
+    mutationFn: async (data) => {
+      const res = await axiosInstance.post("/bank",data);
+      return res.data.party;
+    },
+    onSuccess: (data) => {
+      toast.success("Bank Account Added Successfully");
+      queryClient.invalidateQueries({ queryKey: ["parties"] });
+    },
+    onError: (err) => {
+      toast.error(err.response.data.msg || err.response.data.err);
+    },
+  });
   return (
     <div className="">
       <button
@@ -11,7 +46,7 @@ const BankAccountPopup = () => {
         Add Bank Account
       </button>
 
-     
+
 
       <dialog id="my_modal_3" className="modal text-xs">
         <div className="modal-box border">
@@ -26,7 +61,7 @@ const BankAccountPopup = () => {
           <div className="flex flex-col justify-center bg-white p-5 gap-6">
             <div className="flex justify-between gap-2">
               <div className="flex flex-col w-1/2 gap-1">
-                <p className="text-gray-600 text-xs">
+                <p className="text-gray-600 text-xs" >
                   Bank Account Number
                   <span className="text-red-500"> *</span>
                 </p>
@@ -34,6 +69,9 @@ const BankAccountPopup = () => {
                   type="number"
                   placeholder="ex-123456789"
                   className="border border-gray-200  rounded w-full p-1"
+                  onChange={handleInputChange}
+                  name="accountNumber"
+                  value={data.accountNumber}
                 />
               </div>
               <div className="flex flex-col  w-1/2 gap-1">
@@ -45,6 +83,9 @@ const BankAccountPopup = () => {
                   type="number"
                   placeholder="ex-123456789"
                   className="border border-gray-200  rounded w-full p-1"
+                  onChange={handleInputChange}
+                  name="reEnterAccountNumber"
+                  value={data.reEnterAccountNumber}
                 />
               </div>
             </div>
@@ -56,6 +97,9 @@ const BankAccountPopup = () => {
                   type="text"
                   placeholder="ex-ICIC0001234"
                   className="border border-gray-200  rounded w-full p-1"
+                  onChange={handleInputChange}
+                  name="ifscCode"
+                  value={data.ifscCode}
                 />
               </div>
               <div className="flex flex-col  w-1/2 gap-1">
@@ -64,6 +108,9 @@ const BankAccountPopup = () => {
                   type="text"
                   placeholder="ex-ICICI Bank, Jharkhand"
                   className="border border-gray-200  rounded w-full p-1"
+                  onChange={handleInputChange}
+                  name="bankAndBranchName"
+                  value={data.bankAndBranchName}
                 />
               </div>
             </div>
@@ -75,6 +122,9 @@ const BankAccountPopup = () => {
                   type="text"
                   placeholder="ex-Manish"
                   className="border border-gray-200  rounded w-full p-1"
+                  onChange={handleInputChange}
+                  name="accountHolderName"
+                  value={data.accountHolderName}
                 />
               </div>
               <div className="flex flex-col  w-1/2 gap-1">
@@ -83,20 +133,23 @@ const BankAccountPopup = () => {
                   type="text"
                   placeholder="ex:manis@upi"
                   className="border border-gray-200  rounded w-full p-1"
+                  onChange={handleInputChange}
+                  name="upiID"
+                  value={data.upiID}
                 />
               </div>
             </div>
           </div>
 
           <div className="flex justify-end mt-2 gap-3 ">
-            <button className="btn btn-sm bg-[var(--primary-btn)]">
+            <button className="btn btn-sm bg-[var(--primary-btn)]" onClick={()=>mutation.mutate(data)}>
               Submit
             </button>
           </div>
         </div>
       </dialog>
-      </div>
-   
+    </div>
+
   );
 };
 

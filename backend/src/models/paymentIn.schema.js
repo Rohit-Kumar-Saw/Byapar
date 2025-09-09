@@ -33,19 +33,7 @@ const paymentInSchema = new mongoose.Schema({
     type: String,
   },
 
-  //  keep track of which invoices got settled
-  settledInvoices: [
-    {
-      invoiceId: {
-        type: mongoose.Schema.Types.ObjectId,
-        ref: "Invoice",
-      },
-      settledAmount: {
-        type: Number,
-        required: true,
-      },
-    },
-  ],
+  
 });
 
 export const PaymentIn = mongoose.model("PaymentIn", paymentInSchema);

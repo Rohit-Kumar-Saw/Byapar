@@ -10,6 +10,7 @@ import { usePartyStore } from "../store/partyStore";
 import { queryClient } from "../main";
 import { motion } from "framer-motion";
 import { useBusinessStore } from "../store/businessStore";
+import BankAccountPopup from "../components/BankAccountPopup";
 
 const DashboardAddPartyPage = () => {
   const navigate = useNavigate();
@@ -83,9 +84,8 @@ const DashboardAddPartyPage = () => {
               Party Settings <Settings size="16" />{" "}
             </button>
             <button
-              className={`btn btn-sm bg-[var(--primary-btn)] ${
-                mutation.isPending && ""
-              } `}
+              className={`btn btn-sm bg-[var(--primary-btn)] ${mutation.isPending && ""
+                } `}
               disabled={mutation.isPending}
               onClick={() => mutation.mutate(data)}
             >
@@ -288,9 +288,9 @@ const DashboardAddPartyPage = () => {
                 Party Category
               </label>
 
-              <details className="dropdown mt-1">
+              <details className="dropdown mt-1 z-10">
                 <summary className="select select-sm">Party Category</summary>
-                <ul className="menu dropdown-content bg-base-100 rounded-box  w-52 p-2 shadow-sm">
+                <ul className="menu dropdown-content bg-base-100 rounded-box w-52 p-2 shadow-sm ">
                   <button
                     onClick={() => setAddCategoryPopup(true)}
                     className="btn btn-sm btn-dash btn-info mt-2"
@@ -299,13 +299,15 @@ const DashboardAddPartyPage = () => {
                   </button>
                 </ul>
               </details>
-              <small className="text-xs text-[var(--error-text-color)] mt-1 ">
+
+              <small className="text-xs text-[var(--error-text-color)] mt-1">
                 {
                   mutation.error?.response?.data?.validationError?.categoryName
                     ?._errors[0]
                 }
               </small>
             </div>
+
 
             <div>
               <label htmlFor="State" className="text-xs text-zinc-700">
@@ -498,13 +500,11 @@ const DashboardAddPartyPage = () => {
         <section className="flex flex-col py-16 items-center justify-center bg-white gap-4 text-xs">
           <Landmark size={30} />
           <p>Add party bank information to manage transactions</p>
-          <button className="btn btn-ghost text-[var(--primary-btn)] ">
-            + Add Bank Account
-          </button>
+          <BankAccountPopup partyName={data.partyName} />
         </section>
         {addCategoryPopup && (
           <>
-            <div className="fixed inset-0 z-100 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm ">
               {/* Modal Box with Animation */}
               <motion.div
                 initial={{ scale: 0.9, opacity: 0 }}
@@ -528,6 +528,7 @@ const DashboardAddPartyPage = () => {
                   placeholder="Ex: Electronics"
                   disabled={mutation.isPending}
                   value={data.categoryName}
+                  name="categoryName"
                   onChange={handleInputChange}
                 />
 

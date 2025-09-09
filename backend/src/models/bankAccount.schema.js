@@ -3,7 +3,7 @@ import mongoose from "mongoose";
 export const bankAccountSchema = new mongoose.Schema({
   accountName: {
     type: String,
-    required: [true, "Account name is required"],
+    
   },
   openingBalance: {
     type: Number,
@@ -11,7 +11,7 @@ export const bankAccountSchema = new mongoose.Schema({
   },
   paymentAsOfDate: {
     type: Date,
-    required: true,
+   
   },
   bankAccountNumber: {
     type: Number,

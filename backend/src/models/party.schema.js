@@ -26,12 +26,10 @@ const partySchema = new mongoose.Schema(
     },
     GSTIN: {
       type: String,
-      required: true,
       unique: true,
     },
     PANno: {
       type: String,
-      required: true,
       unique: true,
     },
     partyType: {

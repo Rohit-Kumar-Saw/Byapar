@@ -37,14 +37,14 @@ export const partySchema = z.object({
     })
     .default("To Collect"),
 
-  GSTIN: z
-    .string()
-    .regex(
-      /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/,
-      "Invalid GSTIN format"
-    ),
+  // GSTIN: z
+  //   .string()
+  //   .regex(
+  //     /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/,
+  //     "Invalid GSTIN format"
+  //   ),
 
-  PANno: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN number"),
+  // PANno: z.string().regex(/^[A-Z]{5}[0-9]{4}[A-Z]{1}$/, "Invalid PAN number"),
 
   partyType: z.enum(["Customer", "Supplier"]).default("Customer"),
 
@@ -290,7 +290,6 @@ export const salesInvoiceSchema = z.object({
   partyName: z.string().optional(),
   paymentTerms: z.number(),
   dueDate: z.union([z.string(), z.date()]).default(() => new Date()),
-  items: z.array(z.object()),
   taxSubTotal: z.number().optional(),
   amountSubTotal: z.number().min(0, "Amount subtotal is required"),
   discountSubtotal: z.number().optional(),
@@ -313,5 +312,3 @@ export const userAccountSchema = z.object({
       "Mobile number must be a valid 10-digit Indian mobile number"
     ),
 });
-
-

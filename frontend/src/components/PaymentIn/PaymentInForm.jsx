@@ -26,7 +26,7 @@ const PaymentInForm = () => {
     paymentMode: "cash",
     paymentInNumber: 1,
     notes: "",
-    settledInvoices:{}
+
   });
 
   useEffect(() => {
@@ -279,7 +279,7 @@ const PaymentInForm = () => {
                     ))}
                 </tbody>
               </table>
-
+              {/* total amount */}
               <div className="p-4 font-medium flex justify-between border-t border-zinc-300">
                 <h2>Total</h2>
                 <span className="flex items-center">

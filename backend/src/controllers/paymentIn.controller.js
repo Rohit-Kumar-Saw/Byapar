@@ -13,7 +13,6 @@ export async function createPaymentIn(req, res) {
       bankAccount,
       clientId,
       notes,
-      settledInvoices
     } = req.body;
 console.log(req.body)
     // 1. Find party
@@ -28,13 +27,15 @@ console.log(req.body)
     });
 
     let remainingPayment = paymentAmount;
-    const settledInvoice = [];
+    
+    const settledInvoices = [];
 
     // 3. Distribute payment across invoices
     for (const invoice of invoices) {
       if (remainingPayment <= 0) break;
 
       const pendingAmount = invoice.totalAmount - (invoice.settledAmount || 0);
+      
 
       if (pendingAmount > 0) {
         const settleAmount = Math.min(pendingAmount, remainingPayment);
@@ -42,7 +43,7 @@ console.log(req.body)
         invoice.settledAmount = (invoice.settledAmount || 0) + settleAmount;
         await invoice.save();
 
-        settledInvoice.push({
+        settledInvoices.push({
           invoiceId: invoice._id,
           settledAmount: settleAmount,
         });
@@ -102,7 +103,6 @@ console.log(req.body)
       settledInvoices,
       invoices: invoicesWithPending,
     });
-  
   } catch (error) {
     console.error("ERROR IN CREATING PAYMENT IN:", error);
     return res
@@ -110,4 +110,3 @@ console.log(req.body)
       .json({ success: false, msg: "Internal Server Error" });
   }
 }
-

@@ -5,16 +5,19 @@ import { axiosInstance } from "../config/axios";
 import { ArrowLeft } from "lucide-react";
 import { FaRegEdit } from "react-icons/fa";
 import { dashboardSinglePartyMenus } from "../utils/constants";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import PartyTransactions from "../components/Party/PartyTransactions";
 import PartyProfile from "../components/Party/PartyProfile";
 import PartyLedgerStatement from "../components/Party/PartyLedgerStatement";
 import PartyItemWiseReport from "../components/Party/PartyItemWiseReport";
+import { useInvoiceStore } from "../store/invoicesStore";
 
 const DashboardPartyPage = () => {
   const { id } = useParams();
   const navigate = useNavigate();
   const [selectedMenu, setSelectedMenu] = useState("transactions");
+  const { invoices } = useInvoiceStore();
+  const [partyInvoices, setPartyInvoices] = useState();
 
   function handleSelectedMenu(menu) {
     setSelectedMenu(menu.toLowerCase());
@@ -27,6 +30,12 @@ const DashboardPartyPage = () => {
     },
   });
 
+  useEffect(() => {
+    const partyInvoices = invoices.filter(
+      (invoice) => invoice?.partyId?._id === id
+    );
+    setPartyInvoices(partyInvoices);
+  }, [id, invoices]);
 
   const handleSelectChange = (e) => {
     if (e.target.value === "Sales Invoice") {
@@ -120,7 +129,9 @@ const DashboardPartyPage = () => {
           </fieldset>
         </section>
 
-        {selectedMenu === "transactions" && <PartyTransactions party={party} />}
+        {selectedMenu === "transactions" && (
+          <PartyTransactions party={party} partyInvoices={partyInvoices} />
+        )}
 
         {selectedMenu === "profile" && <PartyProfile party={party} />}
 
