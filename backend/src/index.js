@@ -10,9 +10,10 @@ import itemRoutes from "./routes/item.route.js";
 import salesRoutes from "./routes/salesInvoice.routes.js";
 import pdfRoutes from "./routes/pdf.routes.js";
 import quotationRoutes from "./routes/quotation.routes.js";
+import salesReturnRoutes from "./routes/salesReturn.routes.js";
 import { loginViaGoogleCallback } from "./controllers/user.controller.js";
 import cookieParser from "cookie-parser";
-import bankRoutes from "./routes/bankAccount.routes.js";
+import path from "path";
 
 dotenv.config();
 const PORT = process.env.PORT || 8000;
@@ -21,10 +22,11 @@ const app = express();
 
 app.use(
   cors({
-    origin: ["http://localhost:5173"],
+    origin: ["https://byapar-frontend.onrender.com", "http://localhost:5173"],
     credentials: true,
   })
 );
+
 app.use(cookieParser());
 
 app.use(express.json());
@@ -32,14 +34,20 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use("/api/v1/business", businessRoutes);
 app.use("/api/v1/user", userRoutes);
-app.use("/auth/google/callback", loginViaGoogleCallback);
+app.get("/auth/google/callback", loginViaGoogleCallback);
 app.use("/api/v1/parties", partyRoutes);
 app.use("/api/v1/item", itemRoutes);
 app.use("/api/v1/payment-in", paymentInRoutes);
 app.use("/api/v1/sales-invoice", salesRoutes);
 app.use("/api/v1/generate-pdf", pdfRoutes);
 app.use("/api/v1/quotation", quotationRoutes);
-app.use("/api/v1/bank", bankRoutes);
+app.use("/api/v1/sales-return", salesReturnRoutes);
+
+// const __dirname = path.resolve();
+// app.use(express.static(path.join(__dirname, "../frontend/dist")));
+// app.get("/*any", (req, res) => {
+//   res.sendFile(path.resolve(__dirname, "../frontend/dist", "index.html"));
+// });
 
 app.listen(PORT, () => {
   connectDB();

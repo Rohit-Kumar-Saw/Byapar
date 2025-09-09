@@ -31,7 +31,21 @@ const salesInvoiceSchema = new mongoose.Schema(
     partyId: { type: mongoose.Schema.Types.ObjectId, ref: "Party" },
     notes: { type: String, default: "" },
     termsAndCondition: { type: String, default: "" },
-
+    settledAmount: {
+      type: Number,
+      default: 0,
+    },
+    pendingAmount: {
+      type: Number,
+    },
+    businessId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Business",
+    },
+    clientId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "UserCredential",
+    },
     status: {
       type: String,
       enum: ["paid", "unpaid"],

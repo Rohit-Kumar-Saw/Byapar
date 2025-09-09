@@ -5,6 +5,11 @@ const paymentInSchema = new mongoose.Schema({
     type: String,
     required: [true, "Party name is required"],
   },
+  paymentInNumber: {
+    type: String,
+    required: true,
+    unique: true,
+  },
   paymentAmount: {
     type: Number,
     required: [true, "Payment Amount is required"],
@@ -29,11 +34,14 @@ const paymentInSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: "UserCredential",
   },
+  businessId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Business",
+  },
   notes: {
     type: String,
   },
-
-  
+  settledInvoices: [{}],
 });
 
 export const PaymentIn = mongoose.model("PaymentIn", paymentInSchema);

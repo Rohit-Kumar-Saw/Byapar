@@ -35,9 +35,8 @@ const DashboardAddPartyPage = () => {
     creditPeriod: null,
     creditLimit: null,
     pincode: "",
+    businessId: business?._id,
   });
-
-  console.log("CURRENT BUSINESS", business);
 
   // handling the input field changes
   const handleInputChange = (e) => {
@@ -500,7 +499,7 @@ const DashboardAddPartyPage = () => {
         <section className="flex flex-col py-16 items-center justify-center bg-white gap-4 text-xs">
           <Landmark size={30} />
           <p>Add party bank information to manage transactions</p>
-          <BankAccountPopup partyName={data.partyName} />
+          <BankAccountPopup partyName={data?.partyName} />
         </section>
         {addCategoryPopup && (
           <>

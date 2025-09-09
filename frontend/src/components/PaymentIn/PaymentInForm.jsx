@@ -1,24 +1,20 @@
 import { ArrowLeft } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { usePartyStore } from "../../store/partyStore";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useInvoiceStore } from "../../store/invoicesStore";
 import { LiaRupeeSignSolid } from "react-icons/lia";
 import { useMutation } from "@tanstack/react-query";
-import { axiosInstance } from "../../config/axios";
-import CustomLoader from "../../components/Loader";
-import toast from "react-hot-toast";
-
 
 const PaymentInForm = () => {
-
-  const [settledInvoices, setSettledInvoices] = useState({});
   const navigate = useNavigate();
-  const { parties } = usePartyStore();
+  const { parties, setParty } = usePartyStore();
   const { invoices } = useInvoiceStore();
+  const { business } = useBusinessStore();
   const [selectedParty, setSelectedParty] = useState();
   const [totalInvoiceAmount, setTotalInvoiceAmount] = useState(0);
   const [allInvoices, setAllInvoices] = useState([]);
+  const paymentAmountRef = useRef();
   const [data, setData] = useState({
     partyName: "",
     paymentAmount: 0,
@@ -26,7 +22,6 @@ const PaymentInForm = () => {
     paymentMode: "cash",
     paymentInNumber: 1,
     notes: "",
-
   });
 
   useEffect(() => {
@@ -74,25 +69,87 @@ const PaymentInForm = () => {
 
 
   // handling actual form submission
+
+
+
+  useEffect(() => {
+    if (!allInvoices.length) return;
+
+    let remainingPayment = data.paymentAmount;
+    const newSettled = {};
+
+    // Sort invoices by oldest first
+    const sorted = [...allInvoices].sort(
+      (a, b) =>
+        new Date(a.salesInvoiceDate).getTime() -
+        new Date(b.salesInvoiceDate).getTime()
+    );
+
+    sorted.forEach((invoice) => {
+      const alreadySettled = invoice?.settledAmount || 0;
+      const pending = Math.max(invoice.totalAmount - alreadySettled, 0);
+      if (remainingPayment > 0 && pending > 0) {
+        const settleAmount = Math.min(pending, remainingPayment);
+        newSettled[invoice._id] = settleAmount;
+        remainingPayment -= settleAmount;
+      } else {
+        newSettled[invoice._id] = 0;
+      }
+    });
+
+    setSettledInvoices(newSettled);
+    setData((prev) => ({ ...prev, settledInvoices: newSettled }));
+  }, [data.paymentAmount, allInvoices]);
+
+  // handling actual form submission
+
   const mutation = useMutation({
     mutationFn: async (data) => {
-      console.log(data)
-      const res = await axiosInstance.post("/payment-in", data);
+      if (!selectedParty) {
+        throw new Error("Please select a party");
+      }
+      if (data?.paymentAmount <= 0) {
+        paymentAmountRef.current.style.outlineColor = "red";
+        paymentAmountRef.current.style.borderColor = "red";
+        paymentAmountRef.current.focus();
+        throw new Error("Please enter a payment amount");
+      }
+      const res = await axiosInstance.post(
+        `/payment-in/${business?._id}`,
+        data
+      );
       return res.data;
     },
     onSuccess: (data) => {
-      toast.success("Payment Successfull");
+      if (data.success) {
+        toast.success(data.msg);
+      }
       setParty(data);
-      queryClient.invalidateQueries({ queryKey: ["payment"] });
+      queryClient.invalidateQueries({ queryKey: ["paymentIns", "invoices"] });
     },
     onError: (err) => {
-      toast.error(err.response.data.msg || err.response.data.err);
+      toast.error(err?.response?.data?.msg || err?.message);
     },
   });
 
+  // THIS FUNCTION IS USED FOR CALCULATING TOTAL VALUES
+  const totals = allInvoices.reduce(
+    (acc, invoice) => {
+      const alreadySettled = invoice?.settledAmount || 0;
+      const currentSettled = settledInvoices[invoice?._id] || 0;
 
-  // TODO : Work upon this -> This is the payment amount which will be used to calculate the pending amount
-  console.log(data.paymentAmount);
+      const pending = Math.max(
+        invoice?.totalAmount - (alreadySettled + currentSettled),
+        0
+      );
+
+      acc.totalPending += pending;
+      acc.totalSettled += alreadySettled + currentSettled;
+
+      return acc;
+    },
+    { totalPending: 0, totalSettled: 0 }
+  );
 
   return (
     <main className="h-full w-full p-2">
@@ -105,18 +162,7 @@ const PaymentInForm = () => {
           </div>
           <div>
             <button className="btn btn-soft btn-sm mr-2">Cancel</button>
-            <button
-              className={`btn btn-sm bg-[var(--primary-btn)] ${mutation.isPending && ""
-                } `}
-              disabled={mutation.isPending}
-              onClick={() => mutation.mutate(data)}
-            >
-              {mutation.isPending ? (
-                <CustomLoader text={"Saving..."} />
-              ) : (
-                <>Save</>
-              )}
-            </button>
+            <button className="btn btn-sm bg-[var(--primary-btn)]">Save</button>
           </div>
         </header>
 
@@ -129,19 +175,15 @@ const PaymentInForm = () => {
             <select
               className="select select-sm w-full mt-2 mb-5"
               value={selectedParty}
-              onChange={(e) => {
-                setSelectedParty(e.target.value);
-                setData((prev) => ({
-                  ...prev,
-                  partyName: e.target.value,   // 🔑 keep data.partyName updated
-                }));
-              }}
+              onChange={(e) => setSelectedParty(e.target.value)}
             >
-              <option className="hidden">Select Party</option>
+              <option className="hidden">testing-party</option>
               {parties.map((party) => (
-                <option value={party?.partyName} key={party?._id}>
-                  {party?.partyName}
-                </option>
+                <>
+                  <option value={party?.partyName} key={party?._id}>
+                    {party?.partyName}
+                  </option>
+                </>
               ))}
             </select>
 
@@ -158,6 +200,7 @@ const PaymentInForm = () => {
             <input
               type="number"
               placeholder="0"
+              ref={paymentAmountRef}
               value={data.paymentAmount}
               onChange={(e) =>
                 setData((prev) => ({
@@ -174,7 +217,7 @@ const PaymentInForm = () => {
             <div className="flex items-center justify-center gap-3 ">
               <div className="flex flex-col w-full">
                 <label className="text-zinc-500">Payment Date</label>
-                <input type="date" className="input input-sm mt-2 " />
+                <input type="date" className="input input-sm mt-2" />
               </div>
               <div className="flex flex-col w-full">
                 <label className="text-zinc-500">Payment Mode</label>
@@ -188,11 +231,19 @@ const PaymentInForm = () => {
                 </select>
               </div>
               <div className="flex flex-col w-full">
-                <label className="text-zinc-500">Payment Out Number</label>
+                <label className="text-zinc-500">Payment In Number</label>
                 <input
                   type="text"
                   className="input input-sm mt-2"
                   placeholder="1"
+                  name="paymentInNumber"
+                  value={data?.paymentInNumber}
+                  onChange={(e) =>
+                    setData((prev) => ({
+                      ...prev,
+                      paymentInNumber: e.target.value,
+                    }))
+                  }
                 />
               </div>
             </div>
@@ -202,8 +253,6 @@ const PaymentInForm = () => {
               <textarea
                 className="textarea mt-3 w-full"
                 placeholder="Enter notes"
-                value={data.notes}
-                onChange={(e) => setData((prev) => ({ ...prev, notes: e.target.value }))}
               />
             </div>
           </div>
@@ -236,7 +285,7 @@ const PaymentInForm = () => {
                         new Date(b.salesInvoiceDate).getTime()
                     )
                     .map((invoice) => (
-                      <tr key={invoice?._id} className="hover:bg-gray-50">
+                      <tr key={invoice._id} className="hover:bg-gray-50">
                         <td className="px-2 py-2">
                           <input
                             type="checkbox"
@@ -255,7 +304,6 @@ const PaymentInForm = () => {
                             {Number(invoice?.totalAmount).toLocaleString(
                               "en-IN"
                             )}
-
                           </span>
                         </td>
 
@@ -263,31 +311,25 @@ const PaymentInForm = () => {
                         <td>
                           <span className="inline-flex items-center gap-1">
                             <LiaRupeeSignSolid />
-                            {Number(Math.max(invoice?.totalAmount - (settledInvoices[invoice?._id] || 0), 0)).toLocaleString("en-IN")}
+                            {Number(invoice?.totalAmount).toLocaleString(
+                              "en-IN"
+                            )}
                           </span>
                         </td>
 
-
-
                         {/* Amount Settled */}
                         <td className="inline-flex items-center gap-1 justify-end w-full">
-                          <LiaRupeeSignSolid />
-                          {Number(settledInvoices[invoice?._id] || 0).toLocaleString("en-IN")}
+                          <LiaRupeeSignSolid />0
                         </td>
-
                       </tr>
                     ))}
                 </tbody>
               </table>
-              {/* total amount */}
+
               <div className="p-4 font-medium flex justify-between border-t border-zinc-300">
                 <h2>Total</h2>
                 <span className="flex items-center">
-                  <LiaRupeeSignSolid />
-                  {allInvoices.reduce(
-                    (sum, inv) => sum + Math.max(inv?.totalAmount - (settledInvoices[inv._id] || 0), 0),
-                    0
-                  ).toLocaleString("en-IN")}
+                  <LiaRupeeSignSolid /> 0
                 </span>
               </div>
 

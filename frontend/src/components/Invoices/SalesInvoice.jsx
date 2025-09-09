@@ -19,7 +19,8 @@ const SalesInvoice = () => {
   // THIS IS THE QUERY TO GET THE INVOICE BASED ON ID
   const { isLoading, data: invoice } = useQuery({
     queryFn: async () => {
-      const res = await axiosInstance.get(`/sales-invoice/${id}`);
+      const res = await axiosInstance.get(`/sales-invoice/invoice/${id}`);
+      console.log(res);
       return res.data?.invoice;
     },
   });
@@ -43,7 +44,7 @@ const SalesInvoice = () => {
         <header className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <ArrowLeft onClick={() => navigate(-1)} />
-            <h1 className="font-medium">Quotation</h1>
+            <h1 className="font-medium">Sales Invoice</h1>
             <div className="badge badge-success badge-soft">Paid</div>
           </div>
           <div className="flex items-center gap-3">

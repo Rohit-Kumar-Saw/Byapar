@@ -38,6 +38,8 @@ export async function createQuotation(req, res) {
       ...data,
       quotationNumber: data?.salesInvoiceNumber,
       quotationDate: data?.salesInvoiceDate,
+      businessId: req.params?.id,
+      clientId: req.user?.id,
     });
 
     if (!quotation) {
@@ -76,6 +78,25 @@ export async function getQuotationById(req, res) {
     return res.status(200).json({ success: true, quotation });
   } catch (error) {
     console.log("Error in getting  quotation");
+    return res
+      .status(500)
+      .json({ success: false, msg: "Internal Server error" });
+  }
+}
+
+export async function getAllQuotations(req, res) {
+  try {
+    const quotations = await Quotation.find({
+      businessId: req.params?.id,
+    }).populate("partyId");
+    if (!quotations) {
+      return res
+        .status(400)
+        .json({ success: false, msg: "Quotations not found" });
+    }
+    return res.status(200).json({ success: true, quotations });
+  } catch (error) {
+    console.log("Error in getting  quotations", error);
     return res
       .status(500)
       .json({ success: false, msg: "Internal Server error" });

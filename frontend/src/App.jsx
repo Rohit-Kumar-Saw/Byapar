@@ -1,4 +1,8 @@
-import { Routes, Route, useNavigate } from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { axiosInstance } from "./config/axios";
+import { useAuthStore } from "./store/authStore";
+
 import LoginPage from "./pages/LoginPage";
 import DashboardPage from "./pages/DashboardPage";
 import DashboardPartiesPage from "./pages/DashboardPartiesPage";
@@ -39,15 +43,12 @@ import DashboardDeliveryChallanPage from "./pages/DashboardDeliveryChallanPage";
 import DashboardProformaPage from "./pages/DashboardProformaPage";
 import DashboardAddPartyPage from "./pages/DashboardAddPartyPage";
 import HomePage from "./pages/HomePage";
-import { useQuery } from "@tanstack/react-query";
-import { axiosInstance } from "./config/axios";
-import { useAuthStore } from "./store/authStore";
 import DashboardPartyPage from "./pages/DashboardPartyPage";
 import PartyEditPage from "./components/Party/PartyEditPage";
 import DashboardSalesInvoicePage from "./pages/DashboardSalesInvoicePage";
 import DashboardQuotationInvoiceForm from "./pages/DashboardQuotationInvoiceForm";
 import DashboardProformaInvoicePage from "./pages/DashboardProformaInvoicePage";
-import DashboardSalesReturnInvoicePage from "./pages/DashboardSalesInvoicePage";
+import DashboardSalesReturnInvoicePage from "./pages/DashboardSalesReturnInvoicePage";
 import DashboardItemsSidebar from "./pages/Items/DashboardItemsSidebar";
 import SingleItemPage from "./components/Items/SingleItemPage";
 import DashboardAllTransactionsPage from "./pages/DashboardAllTransactionsPage";
@@ -55,6 +56,13 @@ import DashboardCreatePaymentOutPage from "./pages/Purchases/DashboardCreatePaym
 import PaymentInForm from "./components/PaymentIn/PaymentInForm";
 import SalesInvoice from "./components/Invoices/SalesInvoice";
 import QuotationInvoice from "./components/Invoices/QuotationInvoice";
+import DashboardCreatePurchaseInvoicePage from "./pages/Purchases/DashboardCreatePurchaseInvoicePage";
+import DashboardCreatePurchaseReturnPage from "./pages/Purchases/DashboardCreatePurchaseReturnPage";
+import DashboardCreateDebitNotePage from "./pages/Purchases/DashboardCreateDebitNotePage";
+import DashboardCreatePurchaseOrder from "./pages/Purchases/DashboardCreatePurchaseOrder";
+import DashboardPaymentInDetails from "./pages/DashboardPaymentInDetails";
+import DashboardCreateCreditNoteInvoicePage from "./pages/DashboardCreateCreditNoteInvoicePage";
+import DashboardMyBusinesses from "./pages/DashboardMyBusinesses";
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -83,6 +91,12 @@ function App() {
         <Route path="/dashboard" element={<DashboardLayout />}>
           <Route index element={<DashboardPage />} />
           <Route path="/dashboard/parties" element={<DashboardPartiesPage />} />
+
+          <Route
+            path="/dashboard/my-businesses"
+            element={<DashboardMyBusinesses />}
+          />
+
           <Route
             path="/dashboard/parties/:id"
             element={<DashboardPartyPage />}
@@ -99,18 +113,23 @@ function App() {
           />
 
           <Route
+            path="/dashboard/parties/create-sales-return"
+            element={<DashboardSalesReturnInvoicePage />}
+          />
+
+          <Route
+            path="/dashboard/purchase-invoice"
+            element={<DashboardCreatePurchaseInvoicePage />}
+          />
+
+          <Route
             path="/dashboard/sales-invoice/:id"
             element={<SalesInvoice />}
           />
 
           <Route
-            path="/dashboard/parties/proforma-invoice"
+            path="/dashboard/parties/create-proforma-invoice"
             element={<DashboardProformaInvoicePage />}
-          />
-
-          <Route
-            path="/dashboard/parties/sales-return"
-            element={<DashboardSalesReturnInvoicePage />}
           />
 
           <Route path="/dashboard/items" element={<DashboardItemsPage />} />
@@ -140,7 +159,7 @@ function App() {
             element={<DashboardPaymentOutPage />}
           />
           <Route
-            path="/dashboard/create-payment-out"
+            path="/dashboard/parties/create-payment-out"
             element={<DashboardCreatePaymentOutPage />}
           />
           <Route
@@ -149,13 +168,13 @@ function App() {
           />
 
           <Route
-            path="/dashboard/purhase-return"
-            element={<DashboardPurchaseReturnPage />}
+            path="/dashboard/debit-note"
+            element={<DashboardDebitNotePage />}
           />
 
           <Route
-            path="/dashboard/debit-note"
-            element={<DashboardDebitNotePage />}
+            path="/dashboard/parties/create-debit-note"
+            element={<DashboardCreateDebitNotePage />}
           />
 
           <Route
@@ -164,8 +183,18 @@ function App() {
           />
 
           <Route
+            path="/dashboard/parties/create-purchase-return"
+            element={<DashboardCreatePurchaseReturnPage />}
+          />
+
+          <Route
             path="/dashboard/purchase-order"
             element={<DashoardPurchaseOrderPage />}
+          />
+
+          <Route
+            path="/dashboard/parties/create-purchase-order"
+            element={<DashboardCreatePurchaseOrder />}
           />
 
           <Route path="/dashboard/reports" element={<DashboardReportPage />} />
@@ -187,6 +216,11 @@ function App() {
             element={<DashboardPaymentInPage />}
           />
           <Route
+            path="/dashboard/payment-in/:id"
+            element={<DashboardPaymentInDetails />}
+          />
+
+          <Route
             path="/dashboard/sales-return"
             element={<DashboardSalesReturnPage />}
           />
@@ -194,6 +228,11 @@ function App() {
           <Route
             path="/dashboard/credit-note"
             element={<DashboardCreditNotePage />}
+          />
+
+          <Route
+            path="/dashboard/parties/create-credit-note"
+            element={<DashboardCreateCreditNoteInvoicePage />}
           />
 
           <Route
