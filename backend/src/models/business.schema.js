@@ -7,6 +7,7 @@ const businessSchema = new mongoose.Schema({
   businessName: {
     type: String,
     required: [true, "Business name is required"],
+    unique: true,
   },
   businessType: {
     type: String,
@@ -26,7 +27,6 @@ const businessSchema = new mongoose.Schema({
   companyEmail: {
     type: String,
     required: true,
-    unique: true,
   },
   billingAddress: {
     type: String,

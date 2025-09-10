@@ -63,6 +63,7 @@ import DashboardCreatePurchaseOrder from "./pages/Purchases/DashboardCreatePurch
 import DashboardPaymentInDetails from "./pages/DashboardPaymentInDetails";
 import DashboardCreateCreditNoteInvoicePage from "./pages/DashboardCreateCreditNoteInvoicePage";
 import DashboardMyBusinesses from "./pages/DashboardMyBusinesses";
+import { useBusinessStore } from "./store/businessStore";
 
 function App() {
   const { user, setUser } = useAuthStore();
@@ -73,6 +74,25 @@ function App() {
       return res.data;
     },
   });
+
+  const { setBusinesses, setBusiness, business } = useBusinessStore();
+  const { isLoading: isBusinessLoading } = useQuery({
+    queryKey: ["business"],
+    queryFn: async () => {
+      const res = await axiosInstance.get("/business");
+      console.log(res);
+      const businesses = res.data.businesses;
+      setBusinesses(res.data?.businessess);
+
+      const activeBusiness = businesses.filter(
+        (business) => business?.status === active
+      );
+      setBusiness(activeBusiness[0])
+      return res.data?.businesses;
+    },
+  })
+
+  console.log("ActiveBusiness", business)
 
   // if (isLoading) {
   //   return (
@@ -262,8 +282,8 @@ function App() {
             element={<DashboardManageBusinessPage />}
           />
           <Route path="/dashboard/invoice" element={<DashboardInvoicePage />} />
-         
-          
+
+
 
           <Route
             path="/dashboard/print"

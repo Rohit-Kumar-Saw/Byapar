@@ -57,3 +57,4 @@ export const UserCredential = mongoose.model(
   "UserCredential",
   userCredentialSchema
 );
+

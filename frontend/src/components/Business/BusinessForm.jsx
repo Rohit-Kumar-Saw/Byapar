@@ -1,7 +1,7 @@
 import { states } from "../../utils/constants";
 import { LuImagePlus } from "react-icons/lu";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { queryClient } from "../../main";
 import { MdOutlineCalendarToday } from "react-icons/md";
@@ -22,6 +22,9 @@ const BusinessForm = () => {
   const logoRef = useRef(null);
   const signatureRef = useRef(null);
   const { setBusiness } = useBusinessStore();
+  const businessNameRef = useRef();
+  const errRef = useRef()
+
 
   const [data, setData] = useState({
     businessName: "",
@@ -86,6 +89,13 @@ const BusinessForm = () => {
       setBusiness(data);
     },
     onError: (err) => {
+      console.log(err)
+      if (err.response.data.msg === "Business is already registered. Please provide another business name.") {
+        businessNameRef.current.focus()
+        businessNameRef.current.style.borderColor = "red"
+        businessNameRef.current.style.outlineColor = "red"
+        errRef.current.innerHTML = "Please provide another name"
+      }
       toast.error(err.response?.data?.msg || err.response?.data?.err);
     },
   });
@@ -205,9 +215,8 @@ const BusinessForm = () => {
                 delay: 0.3,
               }}
               htmlFor="logo"
-              className={`border flex-col items-center justify-center bg-[#F6F9FF] ${
-                fileSizeError ? "border-red-500" : "border-blue-500"
-              }  flex border-dashed  cursor-pointer p-5 text-xs gap-2`}
+              className={`border flex-col items-center justify-center bg-[#F6F9FF] ${fileSizeError ? "border-red-500" : "border-blue-500"
+                }  flex border-dashed  cursor-pointer p-5 text-xs gap-2`}
             >
               {logoPreviewUrl ? (
                 <img src={logoPreviewUrl} size={80} />
@@ -240,12 +249,13 @@ const BusinessForm = () => {
               <input
                 type="text"
                 name="businessName"
+                ref={businessNameRef}
                 value={data.businessName}
                 onChange={handleInputChange}
                 placeholder="Business Name"
                 className="input input-sm"
               />
-              <small className="text-xs text-[var(--error-text-color)] ">
+              <small ref={errRef} className="text-xs text-[var(--error-text-color)] ">
                 {
                   mutation.error?.response?.data?.validationError?.businessName
                     ?._errors[0]

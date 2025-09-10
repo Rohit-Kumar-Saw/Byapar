@@ -39,11 +39,10 @@ export async function login(req, res) {
       otp,
       expiresIn: Date.now() + 5 * 60 * 1000,
     });
-    
+
     // 3. Send OTP via email to user.
     await sendOTPviaMail(email, otp);
 
-   
     //Response for login request through otp
     return res.status(200).json({
       status: "success",
@@ -128,7 +127,6 @@ export async function verifyOTP(req, res) {
       sameSite: process.env.NODE_ENV === "production" ? "None" : "Lax",
       maxAge: 7 * 24 * 60 * 60 * 1000,
     });
-    
 
     return res
       .status(200)
@@ -206,7 +204,7 @@ export async function loginViaGoogleCallback(req, res) {
       {
         id: user._id,
         email: user.email,
-        role:user.role,
+        role: user.role,
       },
       process.env.JWT_SECRET,
       { expiresIn: "1h" }

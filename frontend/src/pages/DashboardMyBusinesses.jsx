@@ -162,15 +162,14 @@ const DashboardMyBusinesses = () => {
                             status: "active",
                           });
                         }}
-                        className={`btn btn-info  btn-xs ${
-                          currentlyActiveBusiness?._id === business?._id
-                            ? ""
-                            : "btn-soft"
-                        }  `}
+                        className={`btn btn-info  btn-xs ${currentlyActiveBusiness?._id === business?._id
+                          ? ""
+                          : "btn-soft"
+                          }  `}
                         disabled={mutation?.isPending}
                       >
                         {mutation?.isPending &&
-                        business?._id === activeBusinessId ? (
+                          business?._id === activeBusinessId ? (
                           <CustomLoader text={"Loading..."} />
                         ) : (
                           <>

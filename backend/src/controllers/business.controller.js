@@ -30,12 +30,12 @@ export async function createBusiness(req, res) {
       data.TCS = Boolean(data.TCS);
     }
 
-    const companyEmail = data?.companyEmail;
-    const businessExists = await Business.findOne({ companyEmail });
+    const businessName = data?.businessName;
+    const businessExists = await Business.findOne({ businessName });
     if (businessExists) {
       return res.status(400).json({
         success: false,
-        msg: "Email is already in use. Please choose another email.",
+        msg: "Business is already registered. Please provide another business name.",
       });
     }
 
@@ -50,6 +50,18 @@ export async function createBusiness(req, res) {
 
     // CREATE THE BUSINESS
     const dataToInsert = validatedResult.data;
+
+    // // check if user already has any active business
+    // const activeBusiness = await Business.findOne({
+    //   clientId: req?.user?.id,
+    //   status: "active",
+    // });
+
+    // const business = await Business.create({
+    //   ...dataToInsert,
+    //   clientId: req?.user?.id,
+    //   status: activeBusiness ? "inactive" : "active", // default active if none exist
+    // });
     const business = await Business.create({
       ...dataToInsert,
       clientId: req?.user?.id,
@@ -88,7 +100,7 @@ export async function updateBusiness(req, res) {
     const updatedBusiness = await Business.findByIdAndUpdate(id, req.body, {
       new: true,
     });
-    if (!updateBusiness) {
+    if (!updatedBusiness) {
       return res
         .status(400)
         .json({ success: false, msg: "Business could not be updated" });
@@ -120,6 +132,7 @@ export async function getBusiness(req, res) {
     // FIND THE BUSINESS BASED ON THE ID AND UPDATE
     const business = await Business.findById({
       clientId: req.user.id,
+      _id: id,
     });
     if (!business) {
       return res
@@ -219,3 +232,4 @@ export async function markBusinessAsActive(req, res) {
       .json({ success: false, msg: "Internal server error" });
   }
 }
+
