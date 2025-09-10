@@ -5,6 +5,11 @@ import { useEffect, useRef, useState } from "react";
 import { useInvoiceStore } from "../../store/invoicesStore";
 import { LiaRupeeSignSolid } from "react-icons/lia";
 import { useMutation } from "@tanstack/react-query";
+import CustomLoader from "../../components/Loader";
+import toast from "react-hot-toast";
+import { useBusinessStore } from "../../store/businessStore";
+import { axiosInstance } from "../../config/axios";
+import { queryClient } from "../../main";
 
 const PaymentInForm = () => {
   const navigate = useNavigate();
@@ -121,9 +126,7 @@ const PaymentInForm = () => {
       return res.data;
     },
     onSuccess: (data) => {
-      if (data.success) {
-        toast.success(data.msg);
-      }
+      toast.success(data.msg);
       setParty(data);
       queryClient.invalidateQueries({ queryKey: ["paymentIns", "invoices"] });
     },

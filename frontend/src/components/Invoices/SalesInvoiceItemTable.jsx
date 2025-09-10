@@ -238,15 +238,15 @@ const SalesInvoiceItemTable = ({ data, setData }) => {
             <input
               type="number"
               min={0}
+              max={100}
               className="input input-xs bg-zinc-100 text-right"
               value={addedItem?.discountPercent ?? 0}
-              onChange={(e) =>
-                handleSetDiscountPercent(
-                  parseFloat(e.target.value) ?? 0,
-                  addedItem._id
-                )
-              }
+              onChange={(e) => {
+                const val = parseFloat(e.target.value);
+                handleSetDiscountPercent(isNaN(val) ? 0 : val, addedItem._id);
+              }}
             />
+
             <Percent size={10} className="absolute top-[14.3px] left-3 z-10" />
 
             {/* Discount Amount */}

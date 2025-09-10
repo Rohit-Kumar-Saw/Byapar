@@ -110,16 +110,16 @@ const QuotationInvoice = () => {
         </section>
 
         {/* Invoice template */}
-        <section className="mt-3 bg-sky-50 flex justify-center py-1 overflow-y-scroll flex-1">
+        <section className="mt-3 bg-orange-50 flex justify-center py-1 overflow-y-scroll flex-1">
           {isLoading ? (
             <CustomLoader text={"Loading..."} />
           ) : (
-            <section className="mt-3 bg-sky-50 flex justify-center py-1 overflow-y-scroll flex-1">
+            <section className="mt-3 flex justify-center py-1 overflow-y-scroll flex-1">
               {/* Invoice template */}
               <InvoiceTemplate
-                color={"green"}
+                color={"orange"}
                 invoice={quotation}
-                title="Quotation"
+                type="Quotation"
                 setInvoiceIdToDownload={setInvoiceIdToDownload}
               />
             </section>
