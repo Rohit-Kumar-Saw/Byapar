@@ -1,5 +1,5 @@
 import { ArrowLeft } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { usePartyStore } from "../../store/partyStore";
 import { useEffect, useRef, useState } from "react";
 import { useInvoiceStore } from "../../store/invoicesStore";
@@ -10,16 +10,22 @@ import toast from "react-hot-toast";
 import { useBusinessStore } from "../../store/businessStore";
 import { axiosInstance } from "../../config/axios";
 import { queryClient } from "../../main";
+import { usePurchaseInvoiceStore } from "../../store/purchaseInvoiceStore";
+import { usePaymentInStore } from "../../store/paymentInStore";
 
 const PaymentInForm = () => {
   const navigate = useNavigate();
   const { parties, setParty } = usePartyStore();
   const { invoices } = useInvoiceStore();
   const { business } = useBusinessStore();
+  const { paymentIns } = usePaymentInStore();
   const [selectedParty, setSelectedParty] = useState();
+  const [paymentInToEdit, setPaymentInToEdit] = useState();
   const [totalInvoiceAmount, setTotalInvoiceAmount] = useState(0);
   const [allInvoices, setAllInvoices] = useState([]);
   const paymentAmountRef = useRef();
+  const location = useLocation();
+
   const [data, setData] = useState({
     partyName: "",
     paymentAmount: 0,
@@ -32,10 +38,10 @@ const PaymentInForm = () => {
   useEffect(() => {
     if (!parties || !invoices) return;
     const allInvoices = invoices.filter(
-      (invoice) => invoice.partyId?.partyName === selectedParty
+      (invoice) => invoice.partyName === selectedParty
     );
     setAllInvoices(allInvoices);
-    const totalAmount = allInvoices.reduce(
+    const totalAmount = invoices.reduce(
       (acc, item) => item?.totalAmount + acc,
       0
     );
@@ -106,8 +112,33 @@ const PaymentInForm = () => {
     setData((prev) => ({ ...prev, settledInvoices: newSettled }));
   }, [data.paymentAmount, allInvoices]);
 
-  // handling actual form submission
+  // Edit payment in useEffect
+  useEffect(() => {
+    if (!location?.state?.id || !paymentIns?.length) return;
 
+    const paymentIn = paymentIns.find((p) => p?._id === location.state.id);
+
+    if (paymentIn) {
+      setPaymentInToEdit(paymentIn);
+
+      // Fill all state values into data
+      setSelectedParty(paymentIn?.partyName);
+      setData((prev) => ({
+        ...prev,
+        partyName: paymentIn.partyName || "",
+        paymentAmount: Number(paymentIn.paymentAmount) || 0,
+        paymentDate: paymentIn.paymentDate
+          ? new Date(paymentIn.paymentDate)
+          : new Date(Date.now()),
+        paymentMode: paymentIn.paymentMode || "cash",
+        paymentInNumber: paymentIn.paymentInNumber || 1,
+        notes: paymentIn.notes || "",
+        settledInvoices: paymentIn.settledInvoices || {},
+      }));
+    }
+  }, [location?.state?.id, paymentIns]);
+
+  // handling actual form submission
   const mutation = useMutation({
     mutationFn: async (data) => {
       if (!selectedParty) {
@@ -119,15 +150,23 @@ const PaymentInForm = () => {
         paymentAmountRef.current.focus();
         throw new Error("Please enter a payment amount");
       }
-      const res = await axiosInstance.post(
-        `/payment-in/${business?._id}`,
-        data
-      );
+      let res;
+
+      if (paymentInToEdit?._id) {
+        res = await axiosInstance.patch(
+          `/payment-in/${business?._id}/${paymentInToEdit._id}`,
+          data
+        );
+      } else {
+        res = await axiosInstance.post(`/payment-in/${business?._id}`, data);
+      }
+
       return res.data;
     },
     onSuccess: (data) => {
-      toast.success(data.msg);
+      toast.success(data.msg || "Payment In recorded successfully");
       setParty(data);
+      navigate("/dashboard/payment-in");
       queryClient.invalidateQueries({ queryKey: ["paymentIns", "invoices"] });
     },
     onError: (err) => {
@@ -154,8 +193,13 @@ const PaymentInForm = () => {
     { totalPending: 0, totalSettled: 0 }
   );
 
+  const formatDateForInput = (date) => {
+    if (!date) return "";
+    return new Date(date).toISOString().split("T")[0];
+  };
+
   return (
-    <main className="h-full w-full p-2">
+    <main className="h-full w-full p-2 ">
       <div className="h-full w-full bg-white rounded-lg">
         {/* Header */}
         <header className="flex items-center justify-between p-2">
@@ -164,8 +208,25 @@ const PaymentInForm = () => {
             Payment In
           </div>
           <div>
-            <button className="btn btn-soft btn-sm mr-2">Cancel</button>
-            <button className="btn btn-sm bg-[var(--primary-btn)]">Save</button>
+            <button
+              onClick={() => navigate(-1)}
+              className="btn btn-soft btn-sm mr-2"
+            >
+              Cancel
+            </button>
+            <button
+              className={`btn btn-sm bg-[var(--primary-btn)] ${
+                mutation?.isPending && ""
+              } `}
+              disabled={mutation?.isPending}
+              onClick={() => mutation.mutate(data)}
+            >
+              {mutation.isPending ? (
+                <CustomLoader text={"Saving..."} />
+              ) : (
+                <>Save</>
+              )}
+            </button>
           </div>
         </header>
 
@@ -220,7 +281,17 @@ const PaymentInForm = () => {
             <div className="flex items-center justify-center gap-3 ">
               <div className="flex flex-col w-full">
                 <label className="text-zinc-500">Payment Date</label>
-                <input type="date" className="input input-sm mt-2" />
+                <input
+                  type="date"
+                  className="input input-sm mt-2"
+                  value={formatDateForInput(data?.paymentDate)}
+                  onChange={(e) =>
+                    setData((prev) => ({
+                      ...prev,
+                      paymentDate: e.target.value,
+                    }))
+                  }
+                />
               </div>
               <div className="flex flex-col w-full">
                 <label className="text-zinc-500">Payment Mode</label>

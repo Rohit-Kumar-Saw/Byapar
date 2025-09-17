@@ -65,35 +65,36 @@ import DashboardCreateCreditNoteInvoicePage from "./pages/DashboardCreateCreditN
 import DashboardMyBusinesses from "./pages/DashboardMyBusinesses";
 import SalesReturn from "./components/Invoices/SalesReturn";
 import { useBusinessStore } from "./store/businessStore";
+import { useEffect } from "react";
+import DashboardCreateChallanPage from "./pages/DashboardCreateChallanPage";
+import DeliveryChallan from "./components/Invoices/DeliveryChallan";
+import ProformaInvoice from "./components/Invoices/ProformaInvoice";
+import PurchaseInvoice from "./components/Invoices/PurchaseInvoice";
+import DashboardPaymentOutDetails from "./pages/DashboardPaymentOutDetails";
+import DashboardUpdateInvoicesPage from "./pages/DashboardUpdateInvoicesPage";
 
 function App() {
-  const { setUser } = useAuthStore();
-  const { isLoading } = useQuery({
+  const { user, setUser } = useAuthStore();
+  const { setBusiness } = useBusinessStore();
+
+  const {
+    data: userData,
+    isSuccess,
+    isLoading,
+  } = useQuery({
+    queryKey: ["user"],
     queryFn: async () => {
       const res = await axiosInstance.get("/user/me");
       setUser(res.data?.user);
-      return res.data;
+      return res.data?.user;
     },
   });
 
-  const { setBusinesses, setBusiness, business } = useBusinessStore();
-  const { isLoading: isBusinessLoading } = useQuery({
-    queryKey: ["business"],
-    queryFn: async () => {
-      const res = await axiosInstance.get("/business");
-      console.log(res);
-      const businesses = res.data.businesses;
-      setBusinesses(res.data?.businessess);
-
-      const activeBusiness = businesses.filter(
-        (business) => business?.status === active
-      );
-      setBusiness(activeBusiness[0])
-      return res.data?.businesses;
-    },
-  })
-
-  console.log("ActiveBusiness", business)
+  useEffect(() => {
+    if (isSuccess && userData) {
+      setBusiness(userData.activeBusinessId || null);
+    }
+  }, [isSuccess, userData, setBusiness]);
 
   // if (isLoading) {
   //   return (
@@ -119,6 +120,11 @@ function App() {
           />
 
           <Route
+            path="/dashboard/update/:id"
+            element={<DashboardUpdateInvoicesPage />}
+          />
+
+          <Route
             path="/dashboard/parties/:id"
             element={<DashboardPartyPage />}
           />
@@ -141,6 +147,11 @@ function App() {
           <Route
             path="/dashboard/purchase-invoice"
             element={<DashboardCreatePurchaseInvoicePage />}
+          />
+
+          <Route
+            path="/dashboard/purchase-invoice/:id"
+            element={<PurchaseInvoice />}
           />
 
           <Route
@@ -179,6 +190,12 @@ function App() {
             path="/dashboard/payment-out"
             element={<DashboardPaymentOutPage />}
           />
+
+          <Route
+            path="/dashboard/payment-out/:id"
+            element={<DashboardPaymentOutDetails />}
+          />
+
           <Route
             path="/dashboard/parties/create-payment-out"
             element={<DashboardCreatePaymentOutPage />}
@@ -264,8 +281,23 @@ function App() {
           />
 
           <Route
+            path="/dashboard/delivery-challan/:id"
+            element={<DeliveryChallan />}
+          />
+
+          <Route
+            path="/dashboard/parties/create-delivery-challan"
+            element={<DashboardCreateChallanPage />}
+          />
+
+          <Route
             path="/dashboard/proforma"
             element={<DashboardProformaPage />}
+          />
+
+          <Route
+            path="/dashboard/proforma-invoice/:id"
+            element={<ProformaInvoice />}
           />
 
           <Route
