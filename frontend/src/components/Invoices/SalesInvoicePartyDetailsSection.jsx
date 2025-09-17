@@ -69,7 +69,7 @@ const SalesInvoicePartyDetailsSection = ({
                   placeholder="Search parties"
                   onChange={(e) => setSearchPartyQuery(e.target.value)}
                 />
-                {searchedParties.map((party) => (
+                {searchedParties?.map((party) => (
                   <li key={party?._id} onClick={() => setParty(party)}>
                     <a>{party?.partyName}</a>
                   </li>
@@ -145,8 +145,8 @@ const SalesInvoicePartyDetailsSection = ({
                 value={
                   data?.salesInvoiceDate
                     ? new Date(data.salesInvoiceDate)
-                        .toISOString()
-                        .split("T")[0]
+                      .toISOString()
+                      .split("T")[0]
                     : new Date().toISOString().split("T")[0] // today's date
                 }
                 onChange={handleInputChange}
@@ -161,9 +161,8 @@ const SalesInvoicePartyDetailsSection = ({
               <div className="p-2">
                 <button
                   onClick={() => setOpen(true)}
-                  className={`btn btn-info btn-sm btn-dash px-20 w-fit ${
-                    open ? "hidden" : ""
-                  }`}
+                  className={`btn btn-info btn-sm btn-dash px-20 w-fit ${open ? "hidden" : ""
+                    }`}
                 >
                   +Add Due Date
                 </button>
