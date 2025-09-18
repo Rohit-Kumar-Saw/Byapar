@@ -223,7 +223,7 @@ const SalesInvoiceItemTable = ({ title, data, setData, isEditing }) => {
     isEditing,
   ]);
 
-  // THIS USE EFFECT CALCULATES
+  // THIS USE EFFECT IS FOR SALES RETURN
   useEffect(() => {
     if (title === "Sales Return") {
       const invoice = invoices.find(
